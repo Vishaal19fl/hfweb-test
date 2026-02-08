@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HappyFox for Healthcare | HIPAA-Compliant Patient Support</title>
+    <meta name="description"
+        content="Secure, compliant help desk for healthcare organizations. Manage patient queries with empathy and efficiency.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Iconify -->
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+
+    <!-- AOS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                fontFamily: { sans: ['Inter', 'sans-serif'] },
+                extend: {
+                    colors: {
+                        neutral: { 950: '#050505', 900: '#0a0a0a', 850: '#121212', 800: '#171717' },
+                        orange: { 500: '#FF6600', 600: '#E65C00' },
+                        orange: { 500: '#FF6600', 600: '#E65C00' },
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'heartbeat': 'heartbeat 1.5s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        heartbeat: {
+                            '0%, 100%': { transform: 'scale(1)' },
+                            '50%': { transform: 'scale(1.05)' },
+                        },
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="stylesheet" href="../css/styles.css">
+    <style>
+        .health-gradient {
+            background: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(255, 102, 0, 0.12), transparent),
+                radial-gradient(ellipse 60% 40% at 80% 80%, rgba(255, 102, 0, 0.08), transparent);
+        }
+
+        .hero-image-bg {
+            background-image: url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.15;
+            mix-blend-mode: luminosity;
+        }
+
+        .compliance-badge {
+            background: linear-gradient(135deg, rgba(255, 102, 0, 0.1), rgba(255, 102, 0, 0.1));
+            border: 1px solid rgba(255, 102, 0, 0.2);
+        }
+
+        .timeline-line {
+            background: linear-gradient(180deg, rgba(255, 102, 0, 0.5), rgba(255, 102, 0, 0.5), rgba(255, 102, 0, 0.5));
+        }
+
+        .feature-card {
+            background: rgba(10, 10, 10, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+        }
+
+        .feature-card:hover {
+            border-color: rgba(255, 102, 0, 0.3);
+        }
+    </style>
+</head>
+
+<body class="antialiased selection:bg-orange-500/30 selection:text-orange-500 relative bg-neutral-950">
+
+    <!-- ============================================ -->
+    <!-- JOURNEY MODE SIDEBAR -->
+    <!-- ============================================ -->
+    <aside id="journey-sidebar"
+        class="fixed left-0 top-[72px] bottom-0 w-[280px] bg-neutral-950/95 backdrop-blur-xl border-r border-neutral-200/10 z-40 transform -translate-x-full transition-transform duration-500 ease-out shadow-md flex flex-col active">
+
+        <!-- Sidebar Header -->
+        <div class="p-6 border-b border-neutral-800">
+            <h3 class="text-lg font-normal tracking-normal text-white font-sans">Your Journey</h3>
+            <p class="text-xs text-neutral-500 mt-1">Tailored for Healthcare</p>
+        </div>
+
+        <!-- Journey Timeline -->
+        <nav class="journey-timeline flex-1 p-6 overflow-y-auto">
+            <div class="relative">
+                <div
+                    class="absolute left-4 top-8 bottom-8 w-0.5 bg-gradient-to-b from-orange-500 via-neutral-700 to-neutral-800">
+                </div>
+                <div class="space-y-6">
+                    <div class="milestone completed cursor-pointer">
+                        <div class="flex items-center gap-4">
+                            <div
+                                class="milestone-dot w-8 h-8 rounded-full bg-green-600 border-green-600 text-white flex items-center justify-center text-xs font-medium z-10">
+                                <iconify-icon icon="solar:check-circle-bold" width="16"></iconify-icon>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium text-white">Selection</p>
+                                <p class="text-xs text-neutral-600">Industry: Healthcare</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="milestone active cursor-pointer">
+                        <div class="flex items-center gap-4">
+                            <div
+                                class="milestone-dot w-8 h-8 rounded-full bg-transparent border border-orange-500 text-orange-500 flex items-center justify-center text-xs font-medium shadow-none z-10">
+                                <iconify-icon icon="solar:star-linear" width="16"></iconify-icon>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium text-white">Tailored Solution</p>
+                                <p class="text-xs text-neutral-500">Your custom setup</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="milestone cursor-pointer">
+                        <div class="flex items-center gap-4">
+                            <div
+                                class="milestone-dot w-8 h-8 rounded-full bg-neutral-800 border border-neutral-700 flex items-center justify-center text-neutral-500 text-xs font-medium z-10">
+                                <iconify-icon icon="solar:flag-linear" width="16"></iconify-icon>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium text-neutral-400">Next Steps</p>
+                                <p class="text-xs text-neutral-600">Refine & Deploy</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Sidebar Footer -->
+        <div class="p-6 border-t border-neutral-800">
+            <button onclick="window.location.href='../index.html'"
+                class="w-full py-2 px-4 rounded-lg bg-neutral-800/50 border border-neutral-700 text-neutral-400 text-xs font-medium hover:bg-neutral-700 hover:text-white transition-all flex items-center justify-center gap-2">
+                <iconify-icon icon="solar:restart-linear" width="14"></iconify-icon>
+                Start Over
+            </button>
+        </div>
+    </aside>
+
+    <div id="main-site" class="journey-active">
+
+        <div id="main-site">
+
+            <!-- BACKGROUND -->
+            <div class="fixed inset-0 z-[-1] pointer-events-none health-gradient">
+                <div
+                    class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[length:24px_24px]">
+                </div>
+            </div>
+
+            <!-- HEADER -->
+            <header class="fixed top-0 w-full z-40 bg-neutral-950/80 backdrop-blur-md border-b border-white/5">
+                <div class="max-w-7xl mx-auto px-6 h-[72px] flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <a href="../index.html" class="flex items-center gap-2">
+                            <img src="../img/logo2.webp" alt="HappyFox Logo" class="w-10 h-10 rounded-lg">
+                            <span class="text-lg font-semibold tracking-tight text-white">HappyFox</span>
+                        </a>
+                        <span class="text-neutral-600 mx-2">|</span>
+                        <span class="text-xs font-medium text-orange-500">Healthcare</span>
+                    </div>
+
+                    <nav class="hidden md:flex items-center gap-8">
+                        <a href="#compliance"
+                            class="text-xs font-medium text-neutral-400 hover:text-white transition-colors">Compliance</a>
+                        <a href="#features"
+                            class="text-xs font-medium text-neutral-400 hover:text-white transition-colors">Features</a>
+                        <a href="#security"
+                            class="text-xs font-medium text-neutral-400 hover:text-white transition-colors">Security</a>
+                    </nav>
+
+                    <div class="flex items-center gap-4">
+                        <div
+                            class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full compliance-badge text-orange-500 text-xs font-medium">
+                            <iconify-icon icon="solar:shield-check-bold" width="14"></iconify-icon>
+                            HIPAA Compliant
+                        </div>
+                        <a href="#"
+                            class="bg-gradient-to-b from-orange-500 to-orange-600 text-white px-5 py-2 rounded-lg text-xs font-semibold hover:from-orange-400 hover:to-orange-500 transition-all shadow-lg shadow-orange-500/20">
+                            Get Demo
+                        </a>
+                    </div>
+                </div>
+            </header>
+
+            <!-- HERO SECTION - Centered with Medical Icons -->
+            <section
+                class="relative pt-40 pb-24 px-6 min-h-screen flex items-center justify-center text-center overflow-hidden">
+                <!-- Floating Medical Icons -->
+                <div class="absolute inset-0 overflow-hidden pointer-events-none">
+                    <div class="absolute top-1/4 left-[10%] text-orange-500/20 animate-pulse-slow">
+                        <iconify-icon icon="solar:heart-pulse-bold" width="64"></iconify-icon>
+                    </div>
+                    <div class="absolute top-1/3 right-[15%] text-orange-500/20 animate-pulse-slow"
+                        style="animation-delay: 1s;">
+                        <iconify-icon icon="solar:stethoscope-bold" width="48"></iconify-icon>
+                    </div>
+                    <div class="absolute bottom-1/3 left-[20%] text-orange-500/20 animate-pulse-slow"
+                        style="animation-delay: 2s;">
+                        <iconify-icon icon="solar:medical-kit-bold" width="56"></iconify-icon>
+                    </div>
+                </div>
+
+                <div class="max-w-4xl mx-auto z-10">
+                    <!-- HIPAA Badge -->
+                    <div class="flex justify-center mb-8 animate-fade-in-up">
+                        <div
+                            class="inline-flex items-center gap-3 px-5 py-2 rounded-full bg-orange-500/10 border border-orange-500/20">
+                            <iconify-icon icon="solar:shield-check-bold" class="text-orange-500 text-lg"></iconify-icon>
+                            <span class="text-orange-500 text-xs font-semibold uppercase tracking-widest">HIPAA
+                                Compliant •
+                                SOC
+                                2 Type II</span>
+                        </div>
+                    </div>
+
+                    <h1 class="text-4xl md:text-6xl font-medium tracking-tight text-white leading-[1.15] mb-6 animate-fade-in-up"
+                        style="animation-delay: 100ms;">
+
+                        Compassionate Care Starts With<br>
+
+                        <span class="text-orange-500">Connected Support</span>
+
+                    </h1>
+
+
+
+                    <p class="text-lg md:text-xl text-neutral-400 max-w-2xl mx-auto font-light leading-relaxed mb-10 animate-fade-in-up"
+                        style="animation-delay: 200ms;">
+                        Secure help desk for patient queries, appointment scheduling, and internal IT—built for
+                        healthcare's
+                        unique compliance needs.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in-up"
+                        style="animation-delay: 300ms;">
+                        <button
+                            class="bg-white text-black px-8 py-3.5 rounded-xl font-semibold text-sm hover:bg-neutral-200 transition-all flex items-center justify-center gap-2 shadow-xl shadow-white/10">
+                            Schedule a Demo
+                            <iconify-icon icon="solar:calendar-bold"></iconify-icon>
+                        </button>
+                        <button
+                            class="bg-white/5 border border-white/10 hover:bg-white/10 text-white px-8 py-3.5 rounded-xl font-medium text-sm transition-all flex items-center justify-center gap-2">
+                            <iconify-icon icon="solar:document-text-bold" width="18"></iconify-icon>
+                            Download Compliance Guide
+                        </button>
+                    </div>
+
+                    <!-- Trust Indicators -->
+                    <div class="flex flex-wrap justify-center gap-8 mt-12 animate-fade-in-up"
+                        style="animation-delay: 400ms;">
+                        <div class="flex items-center gap-2 text-neutral-500 text-sm">
+                            <iconify-icon icon="solar:hospital-bold" class="text-orange-500" width="20"></iconify-icon>
+                            <span><span class="text-white font-medium">500+</span> Healthcare Orgs</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-neutral-500 text-sm">
+                            <iconify-icon icon="solar:user-heart-rounded-bold" class="text-orange-500"
+                                width="20"></iconify-icon>
+                            <span><span class="text-white font-medium">2M+</span> Patient Interactions</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-neutral-500 text-sm">
+                            <iconify-icon icon="solar:clock-circle-bold" class="text-orange-500"
+                                width="20"></iconify-icon>
+                            <span><span class="text-white font-medium">99.9%</span> Uptime SLA</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- COMPLIANCE SECTION -->
+            <section class="py-24 px-6 bg-neutral-900/30 border-y border-white/5" id="compliance">
+                <div class="max-w-7xl mx-auto">
+                    <div class="text-center mb-16">
+                        <div
+                            class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-500 text-xs font-medium mb-4">
+                            <iconify-icon icon="solar:lock-password-bold" width="14"></iconify-icon>
+                            Enterprise Security
+                        </div>
+                        <h2 class="text-3xl md:text-4xl font-medium text-white mb-4">Built for <span
+                                class="text-orange-500">Compliance</span></h2>
+
+                        <p class="text-neutral-400 max-w-xl mx-auto">Security isn't an afterthought—it's our foundation.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <!-- Compliance Card 1 -->
+                        <div class="feature-card rounded-2xl p-6 text-center transition-all h-full flex flex-col justify-between"
+                            data-aos="fade-up">
+                            <div
+                                class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-orange-500/10 flex items-center justify-center">
+                                <iconify-icon icon="solar:shield-star-bold"
+                                    class="text-orange-500 text-3xl"></iconify-icon>
+                            </div>
+                            <h3 class="text-lg font-semibold text-white mb-2">HIPAA Ready</h3>
+                            <p class="text-neutral-400 text-sm">BAA available. Full audit trails and encryption at rest
+                                and
+                                in
+                                transit.</p>
+                        </div>
+
+                        <!-- Compliance Card 2 -->
+                        <div class="feature-card rounded-2xl p-6 text-center transition-all h-full flex flex-col justify-between"
+                            data-aos="fade-up" data-aos-delay="100">
+                            <div
+                                class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-orange-500/10 flex items-center justify-center">
+                                <iconify-icon icon="solar:lock-keyhole-bold"
+                                    class="text-orange-500 text-3xl"></iconify-icon>
+                            </div>
+                            <h3 class="text-lg font-semibold text-white mb-2">SOC 2 Type II</h3>
+                            <p class="text-neutral-400 text-sm">Independently audited security controls for data
+                                protection.
+                            </p>
+                        </div>
+
+                        <!-- Compliance Card 3 -->
+                        <div class="feature-card rounded-2xl p-6 text-center transition-all h-full flex flex-col justify-between"
+                            data-aos="fade-up" data-aos-delay="200">
+                            <div
+                                class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-orange-500/10 flex items-center justify-center">
+                                <iconify-icon icon="solar:fingerprint-scan-bold"
+                                    class="text-orange-500 text-3xl"></iconify-icon>
+                            </div>
+                            <h3 class="text-lg font-semibold text-white mb-2">SSO & RBAC</h3>
+                            <p class="text-neutral-400 text-sm">Single sign-on with role-based access control for every
+                                user.
+                            </p>
+                        </div>
+
+                        <!-- Compliance Card 4 -->
+                        <div class="feature-card rounded-2xl p-6 text-center transition-all h-full flex flex-col justify-between"
+                            data-aos="fade-up" data-aos-delay="300">
+                            <div
+                                class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-orange-500/10 flex items-center justify-center">
+                                <iconify-icon icon="solar:server-square-bold"
+                                    class="text-orange-500 text-3xl"></iconify-icon>
+                            </div>
+                            <h3 class="text-lg font-semibold text-white mb-2">Data Residency</h3>
+                            <p class="text-neutral-400 text-sm">Choose where your data lives. US, EU, or dedicated
+                                hosting.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FEATURES - Timeline Layout -->
+            <section class="py-24 px-6" id="features">
+                <div class="max-w-6xl mx-auto">
+                    <div class="text-center mb-16">
+                        <h2 class="text-3xl md:text-4xl font-medium text-white mb-4">The Patient <span
+                                class="text-orange-500">Support Journey</span></h2>
+
+                        <p class="text-neutral-400 max-w-xl mx-auto">From first contact to resolution—streamlined for
+                            healthcare.</p>
+                    </div>
+
+                    <!-- Timeline -->
+                    <div class="relative">
+                        <!-- Timeline Line -->
+                        <div class="absolute left-1/2 top-0 bottom-0 w-[2px] timeline-line hidden lg:block"></div>
+
+                        <!-- Timeline Items -->
+                        <div class="space-y-16">
+                            <!-- Item 1 -->
+                            <div class="flex flex-col lg:flex-row items-center gap-8" data-aos="fade-up">
+                                <div class="flex-1 text-center lg:text-right">
+                                    <div
+                                        class="inline-block px-3 py-1 rounded-full bg-orange-500/10 text-orange-500 text-xs font-medium mb-3">
+                                        Step 1</div>
+                                    <h3 class="text-2xl font-semibold text-white mb-3">Patient Self-Service Portal</h3>
+                                    <p class="text-neutral-400">Branded knowledge base where patients find answers to
+                                        FAQs
+                                        about
+                                        appointments, billing, and prescriptions—reducing call volume by 30%.</p>
+                                </div>
+                                <div
+                                    class="w-16 h-16 rounded-full bg-orange-500/20 border-4 border-neutral-950 flex items-center justify-center z-10">
+                                    <iconify-icon icon="solar:monitor-smartphone-bold"
+                                        class="text-orange-500 text-2xl"></iconify-icon>
+                                </div>
+                                <div class="flex-1"></div>
+                            </div>
+
+                            <!-- Item 2 -->
+                            <div class="flex flex-col lg:flex-row-reverse items-center gap-8" data-aos="fade-up">
+                                <div class="flex-1 text-center lg:text-left">
+                                    <div
+                                        class="inline-block px-3 py-1 rounded-full bg-orange-500/10 text-orange-500 text-xs font-medium mb-3">
+                                        Step 2</div>
+                                    <h3 class="text-2xl font-semibold text-white mb-3">Smart Ticket Routing</h3>
+                                    <p class="text-neutral-400">AI categorizes and routes tickets to the right
+                                        department—billing, clinical, IT, or pharmacy—with priority flags for urgent
+                                        cases.
+                                    </p>
+                                </div>
+                                <div
+                                    class="w-16 h-16 rounded-full bg-orange-500/20 border-4 border-neutral-950 flex items-center justify-center z-10">
+                                    <iconify-icon icon="solar:routing-2-bold"
+                                        class="text-orange-500 text-2xl"></iconify-icon>
+                                </div>
+                                <div class="flex-1"></div>
+                            </div>
+
+                            <!-- Item 3 -->
+                            <div class="flex flex-col lg:flex-row items-center gap-8" data-aos="fade-up">
+                                <div class="flex-1 text-center lg:text-right">
+                                    <div
+                                        class="inline-block px-3 py-1 rounded-full bg-orange-500/10 text-orange-500 text-xs font-medium mb-3">
+                                        Step 3</div>
+                                    <h3 class="text-2xl font-semibold text-white mb-3">EHR Integration</h3>
+                                    <p class="text-neutral-400">Pull patient context directly from Epic, Cerner, or your
+                                        EHR.
+                                        Agents see appointments, care history, and notes without switching screens.</p>
+                                </div>
+                                <div
+                                    class="w-16 h-16 rounded-full bg-orange-500/20 border-4 border-neutral-950 flex items-center justify-center z-10">
+                                    <iconify-icon icon="solar:documents-bold"
+                                        class="text-orange-500 text-2xl"></iconify-icon>
+                                </div>
+                                <div class="flex-1"></div>
+                            </div>
+
+                            <!-- Item 4 -->
+                            <div class="flex flex-col lg:flex-row-reverse items-center gap-8" data-aos="fade-up">
+                                <div class="flex-1 text-center lg:text-left">
+                                    <div
+                                        class="inline-block px-3 py-1 rounded-full bg-orange-500/10 text-orange-500 text-xs font-medium mb-3">
+                                        Step 4</div>
+                                    <h3 class="text-2xl font-semibold text-white mb-3">Secure Resolution</h3>
+                                    <p class="text-neutral-400">Resolve with encrypted messaging. Full audit trail for
+                                        compliance. Auto-archive PHI according to retention policies.</p>
+                                </div>
+                                <div
+                                    class="w-16 h-16 rounded-full bg-orange-500/20 border-4 border-neutral-950 flex items-center justify-center z-10">
+                                    <iconify-icon icon="solar:verified-check-bold"
+                                        class="text-orange-500 text-2xl"></iconify-icon>
+                                </div>
+                                <div class="flex-1"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- USE CASES -->
+            <section class="py-24 px-6 bg-gradient-to-b from-neutral-900/50 to-neutral-950">
+                <div class="max-w-7xl mx-auto">
+                    <div class="text-center mb-16">
+                        <h2 class="text-3xl font-medium text-metallic mb-4">Built for <span
+                                class="text-orange-500">Every
+                                Team</span></h2>
+
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- Use Case 1 -->
+                        <div class="feature-card rounded-2xl p-8 h-full flex flex-col justify-between"
+                            data-aos="fade-up">
+                            <iconify-icon icon="solar:phone-calling-rounded-bold"
+                                class="text-orange-500 text-3xl mb-4"></iconify-icon>
+                            <h3 class="text-xl font-semibold text-white mb-3">Patient Services</h3>
+                            <p class="text-neutral-400 text-sm mb-4">Handle appointment scheduling, prescription
+                                refills,
+                                and
+                                billing inquiries with empathy and speed.</p>
+                            <ul class="space-y-2 text-sm text-neutral-300">
+                                <li class="flex items-center gap-2"><iconify-icon icon="solar:check-circle-bold"
+                                        class="text-orange-500"></iconify-icon> Appointment reminders</li>
+                                <li class="flex items-center gap-2"><iconify-icon icon="solar:check-circle-bold"
+                                        class="text-orange-500"></iconify-icon> Telehealth support</li>
+                                <li class="flex items-center gap-2"><iconify-icon icon="solar:check-circle-bold"
+                                        class="text-orange-500"></iconify-icon> Insurance verification</li>
+                            </ul>
+                        </div>
+
+                        <!-- Use Case 2 -->
+                        <div class="feature-card rounded-2xl p-8 h-full flex flex-col justify-between"
+                            data-aos="fade-up" data-aos-delay="100">
+                            <iconify-icon icon="solar:monitor-bold"
+                                class="text-orange-500 text-3xl mb-4"></iconify-icon>
+                            <h3 class="text-xl font-semibold text-white mb-3">Clinical IT Support</h3>
+                            <p class="text-neutral-400 text-sm mb-4">Keep systems running so clinicians can focus on
+                                patients,
+                                not password resets.</p>
+                            <ul class="space-y-2 text-sm text-neutral-300">
+                                <li class="flex items-center gap-2"><iconify-icon icon="solar:check-circle-bold"
+                                        class="text-orange-500"></iconify-icon> EHR troubleshooting</li>
+                                <li class="flex items-center gap-2"><iconify-icon icon="solar:check-circle-bold"
+                                        class="text-orange-500"></iconify-icon> Device provisioning</li>
+                                <li class="flex items-center gap-2"><iconify-icon icon="solar:check-circle-bold"
+                                        class="text-orange-500"></iconify-icon> Priority escalation</li>
+                            </ul>
+                        </div>
+
+                        <!-- Use Case 3 -->
+                        <div class="feature-card rounded-2xl p-8 h-full flex flex-col justify-between"
+                            data-aos="fade-up" data-aos-delay="200">
+                            <iconify-icon icon="solar:users-group-rounded-bold"
+                                class="text-orange-500 text-3xl mb-4"></iconify-icon>
+                            <h3 class="text-xl font-semibold text-white mb-3">HR & Internal</h3>
+                            <p class="text-neutral-400 text-sm mb-4">Onboard new staff, manage benefits questions, and
+                                streamline internal requests.</p>
+                            <ul class="space-y-2 text-sm text-neutral-300">
+                                <li class="flex items-center gap-2"><iconify-icon icon="solar:check-circle-bold"
+                                        class="text-orange-500"></iconify-icon> New hire onboarding</li>
+                                <li class="flex items-center gap-2"><iconify-icon icon="solar:check-circle-bold"
+                                        class="text-orange-500"></iconify-icon> Benefits portal</li>
+                                <li class="flex items-center gap-2"><iconify-icon icon="solar:check-circle-bold"
+                                        class="text-orange-500"></iconify-icon> Policy updates</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CTA -->
+            <section class="py-32 px-6 relative overflow-hidden">
+                <div class="absolute inset-0 bg-gradient-to-t from-orange-500/10 via-transparent to-transparent"></div>
+                <div class="max-w-3xl mx-auto text-center relative" data-aos="fade-up">
+                    <div
+                        class="w-20 h-20 mx-auto mb-8 rounded-full bg-orange-500/10 flex items-center justify-center animate-heartbeat">
+                        <iconify-icon icon="solar:heart-pulse-bold" class="text-orange-500 text-4xl"></iconify-icon>
+                    </div>
+                    <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">Care for Patients,<br>Not Tickets</h2>
+                    <p class="text-neutral-400 mb-10 text-lg max-w-xl mx-auto">Join 500+ healthcare organizations
+                        delivering
+                        compassionate, compliant support.</p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <button
+                            class="bg-white text-black px-10 py-4 rounded-xl font-bold text-sm hover:bg-neutral-200 transition-colors shadow-2xl shadow-white/10">
+                            Schedule Demo
+                        </button>
+                        <button
+                            class="bg-white/5 border border-white/10 hover:bg-white/10 text-white px-10 py-4 rounded-xl font-medium text-sm transition-all flex items-center justify-center gap-2">
+                            <iconify-icon icon="solar:document-text-bold"></iconify-icon>
+                            Get Compliance Checklist
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- JOURNEY MODE: END SECTION -->
+
+            <section id="journey-end-section" class="relative min-h-[70vh] overflow-hidden bg-neutral-950">
+
+                <div
+                    class="absolute top-0 left-0 w-full h-64 bg-gradient-to-b from-neutral-950 to-transparent backdrop-blur-xl z-10 pointer-events-none">
+                </div>
+
+                <div
+                    class="absolute inset-0 bg-gradient-to-b from-transparent via-neutral-950/50 to-black pointer-events-none">
+                </div>
+
+                <div
+                    class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[900px] h-[450px] bg-orange-500/15 rounded-full blur-[180px] pointer-events-none">
+                </div>
+
+                <div
+                    class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-orange-600/25 rounded-full blur-[120px] pointer-events-none">
+                </div>
+
+                <div class="h-[500px]"></div>
+
+            </section>
+
+
+
+            <!-- FOOTER -->
+
+            <footer id="main-footer" class="border-t border-neutral-900 bg-neutral-950 py-12 px-6">
+
+
+                <div class="max-w-7xl mx-auto">
+                    <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                        <div class="flex items-center gap-2">
+                            <img src="../img/logo2.webp" alt="HappyFox" class="w-8 h-8 rounded-lg">
+                            <span class="text-white font-medium">HappyFox</span>
+                            <span class="text-neutral-600 mx-2">|</span>
+                            <span class="text-xs text-orange-500 font-medium">Healthcare</span>
+                        </div>
+                        <p class="text-neutral-600 text-xs">© 2026 HappyFox Inc. HIPAA Compliant.</p>
+                        <div class="flex items-center gap-6 text-neutral-500 text-sm">
+                            <a href="#" class="hover:text-white transition-colors">Privacy</a>
+                            <a href="#" class="hover:text-white transition-colors">BAA</a>
+                            <a href="#" class="hover:text-white transition-colors">Security</a>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+
+        </div>
+
+        <!-- GOAL CARDS POPUP -->
+        <div id="goal-popup"
+            class="fixed inset-0 w-full h-full pointer-events-none z-50 flex justify-center items-center translate-y-[110%] transition-transform duration-700 cubic-bezier(0.32, 0.72, 0, 1)">
+            <div
+                class="relative w-[320px] h-[400px] md:w-[700px] md:h-[600px] pointer-events-auto flex flex-col justify-center items-center">
+
+                <button onclick="toggleGoalPopup()"
+                    class="absolute -top-16 left-1/2 -translate-x-1/2 bg-neutral-900/80 backdrop-blur border border-white/10 text-white px-5 py-2.5 rounded-full text-xs font-medium hover:bg-orange-600 transition-colors shadow-lg z-50 flex items-center gap-2">
+                    <span>What's your goal?</span>
+                    <iconify-icon icon="solar:round-arrow-down-linear" class="text-base"></iconify-icon>
+                </button>
+
+                <div id="goal-cards-container" class="relative w-full h-[400px]"></div>
+
+                <button id="goal-prev-btn"
+                    class="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/5 border border-white/10 text-white flex items-center justify-center hover:bg-white/10 transition-all z-40">
+                    <iconify-icon icon="solar:alt-arrow-left-bold" width="24"></iconify-icon>
+                </button>
+                <button id="goal-next-btn"
+                    class="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/5 border border-white/10 text-white flex items-center justify-center hover:bg-white/10 transition-all z-40">
+                    <iconify-icon icon="solar:alt-arrow-right-bold" width="24"></iconify-icon>
+                </button>
+
+                <!-- Input Section -->
+                <div class="mt-8 w-full max-w-md z-50 pointer-events-auto px-4">
+                    <div class="popup-input-container">
+                        <iconify-icon icon="solar:magnifer-linear" class="text-neutral-400" width="20"></iconify-icon>
+                        <input type="text" class="popup-input" placeholder="Type your specific goal here...">
+                        <button class="popup-go-btn">Go</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            AOS.init({ duration: 800, once: true, easing: 'ease-out' });
+
+            // Goal Cards Data for Healthcare
+            const healthGoals = [
+                { id: 'hipaa-compliance', title: 'HIPAA Compliance', subtitle: 'Stay audit-ready always', icon: 'solar:shield-check-linear', color: 'teal' },
+                { id: 'patient-satisfaction', title: 'Improve CSAT', subtitle: 'Better patient experience', icon: 'solar:heart-pulse-linear', color: 'pink' },
+                { id: 'reduce-wait', title: 'Reduce Wait Times', subtitle: 'Faster first response', icon: 'solar:clock-circle-linear', color: 'blue' },
+                { id: 'ehr-integration', title: 'EHR Integration', subtitle: 'Connect Epic, Cerner, etc.', icon: 'solar:database-linear', color: 'purple' },
+                { id: 'staff-efficiency', title: 'Staff Efficiency', subtitle: 'Reduce admin burden', icon: 'solar:users-group-rounded-linear', color: 'green' }
+            ];
+
+            let currentGoalIndex = 1;
+            let popupVisible = false;
+            const goalPopup = document.getElementById('goal-popup');
+            const goalCardsContainer = document.getElementById('goal-cards-container');
+
+            function renderGoalCards() {
+                if (!goalCardsContainer) return;
+                goalCardsContainer.innerHTML = healthGoals.map((goal, i) => `
+                <div class="p-card" data-index="${i}" onclick="selectGoal('${goal.id}')">
+                    <div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/80 pointer-events-none"></div>
+                    <div class="relative z-10">
+                        <iconify-icon icon="${goal.icon}" class="text-orange-500 text-3xl mb-3"></iconify-icon>
+                        <h3 class="text-xl font-bold text-white mb-1">${goal.title}</h3>
+                        <p class="text-neutral-400 text-sm">${goal.subtitle}</p>
+                    </div>
+                </div>
+            `).join('');
+                updateGoalCardPositions();
+            }
+
+            function updateGoalCardPositions() {
+                const cards = goalCardsContainer?.querySelectorAll('.p-card');
+                if (!cards) return;
+                cards.forEach((card, i) => {
+                    card.classList.remove('is-active', 'is-left', 'is-right', 'is-far-left', 'is-far-right');
+                    const diff = i - currentGoalIndex;
+                    if (diff === 0) card.classList.add('is-active');
+                    else if (diff === -1) card.classList.add('is-left');
+                    else if (diff === 1) card.classList.add('is-right');
+                    else if (diff < -1) card.classList.add('is-far-left');
+                    else card.classList.add('is-far-right');
+                });
+            }
+
+            function toggleGoalPopup() {
+                popupVisible = !popupVisible;
+                if (popupVisible) {
+                    goalPopup?.classList.remove('translate-y-[110%]');
+                    goalPopup?.classList.add('translate-y-0');
+                } else {
+                    goalPopup?.classList.remove('translate-y-0');
+                    goalPopup?.classList.add('translate-y-[110%]');
+                }
+            }
+
+            function selectGoal(goalId) {
+                alert('Great choice! Scheduling your healthcare demo...');
+            }
+
+            document.getElementById('goal-prev-btn')?.addEventListener('click', () => {
+                if (currentGoalIndex > 0) { currentGoalIndex--; updateGoalCardPositions(); }
+            });
+            document.getElementById('goal-next-btn')?.addEventListener('click', () => {
+                if (currentGoalIndex < healthGoals.length - 1) { currentGoalIndex++; updateGoalCardPositions(); }
+            });
+
+            window.addEventListener('load', () => {
+
+                window.scrollTo(0, 0);
+
+                renderGoalCards();
+
+
+
+                window.addEventListener('scroll', () => {
+
+                    const scrollPercent = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+
+
+
+                    if (scrollPercent > 90 && window.scrollY > 100) {
+
+                        if (!popupVisible) {
+
+                            goalPopup?.classList.remove('translate-y-[110%]');
+
+                            goalPopup?.classList.add('translate-y-0');
+
+                            popupVisible = true;
+
+                        }
+
+                    } else if (scrollPercent < 90 && popupVisible) {
+
+                        goalPopup?.classList.remove('translate-y-0');
+
+                        goalPopup?.classList.add('translate-y-[110%]');
+
+                        popupVisible = false;
+
+                    }
+
+                }, { passive: true });
+
+            });
+
+
+        </script>
+</body>
+
+</html>

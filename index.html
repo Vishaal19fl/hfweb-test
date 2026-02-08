@@ -1,0 +1,1026 @@
+<html lang="en" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HappyFox | Intelligent Support Platform</title>
+
+    <!-- Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Iconify -->
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                fontFamily: {
+                    sans: ['Inter', 'sans-serif'],
+                },
+                extend: {
+                    colors: {
+                        neutral: {
+                            950: '#050505',
+                            900: '#0a0a0a',
+                            850: '#121212',
+                            800: '#171717',
+                        },
+                        orange: {
+                            500: '#FF6600', // Brand Accent
+                            600: '#E65C00',
+                            900: '#331400',
+                        }
+                    },
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'float-delayed': 'float 6s ease-in-out 3s infinite',
+                        'fade-in-up': 'fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'shuffle-out': 'shuffleOut 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards',
+                        'shuffle-in': 'shuffleIn 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards',
+                        'roll-up-out': 'rollUpOut 0.5s ease-in forwards',
+                        'roll-up-in': 'rollUpIn 0.5s ease-out forwards',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        shuffleOut: {
+                            '0%': { transform: 'translateY(0) scale(1)', opacity: '1' },
+                            '100%': { transform: 'translateY(100px) scale(0.8)', opacity: '0' }
+                        },
+                        shuffleIn: {
+                            '0%': { transform: 'translateY(100px) scale(0.8)', opacity: '0' },
+                            '100%': { transform: 'translateY(0) scale(1)', opacity: '1' }
+                        },
+                        rollUpOut: {
+                            'from': { transform: 'rotateX(0deg)', opacity: '1' },
+                            'to': { transform: 'rotateX(75deg)', opacity: '0' },
+                        },
+                        rollUpIn: {
+                            'from': { transform: 'rotateX(-75deg)', opacity: '0' },
+                            'to': { transform: 'rotateX(0deg)', opacity: '1' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="stylesheet" href="css/styles.css">
+
+</head>
+
+<body class="antialiased selection:bg-orange-500/30 selection:text-orange-500 relative">
+
+    <!-- BACKGROUND EFFECTS -->
+    <div class="fixed inset-0 z-[-1] pointer-events-none">
+        <div class="absolute inset-0 bg-neutral-950"></div>
+        <div class="absolute inset-0 bg-grid opacity-30"></div>
+        <!-- Ambient Glows -->
+        <div
+            class="absolute top-[-20%] left-[20%] w-[800px] h-[800px] bg-orange-900/10 rounded-full blur-[120px] animate-pulse-slow">
+        </div>
+        <div class="absolute bottom-[-10%] right-[-10%] w-[600px] h-[600px] bg-blue-900/5 rounded-full blur-[120px]">
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- JOURNEY MODE SIDEBAR -->
+    <!-- ============================================ -->
+    <aside id="journey-sidebar"
+        class="fixed left-0 top-[72px] bottom-0 w-[280px] bg-neutral-950/95 backdrop-blur-xl border-r border-neutral-200/10 z-40 transform -translate-x-full transition-transform duration-500 ease-out shadow-md flex flex-col">
+
+        <!-- Sidebar Header -->
+        <div class="p-6 border-b border-neutral-800">
+            <h3 class="text-lg font-normal tracking-normal text-white font-sans">Your Journey</h3>
+            <p class="text-xs text-neutral-500 mt-1">Discover what's right for you</p>
+        </div>
+
+        <!-- Journey Timeline -->
+        <nav class="journey-timeline flex-1 p-6 overflow-y-auto">
+            <div class="relative">
+                <!-- Timeline Line -->
+                <div
+                    class="absolute left-4 top-8 bottom-8 w-0.5 bg-gradient-to-b from-orange-500 via-neutral-700 to-neutral-800">
+                </div>
+
+                <!-- Milestones -->
+                <div class="space-y-6">
+                    <div class="milestone active cursor-pointer" data-step="intro" onclick="navigateToStep('intro')">
+                        <div class="flex items-center gap-4">
+                            <div
+                                class="milestone-dot w-8 h-8 rounded-full bg-orange-500 flex items-center justify-center text-white text-xs font-medium shadow-lg shadow-orange-500/30 z-10 transition-all duration-300">
+                                <iconify-icon icon="solar:home-smile-linear" width="16"></iconify-icon>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium text-white">Welcome</p>
+                                <p class="text-xs text-neutral-500">Get to know us</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="milestone cursor-pointer" data-step="products" onclick="navigateToStep('products')">
+                        <div class="flex items-center gap-4">
+                            <div
+                                class="milestone-dot w-8 h-8 rounded-full bg-neutral-800 border border-neutral-700 flex items-center justify-center text-neutral-500 text-xs font-medium z-10 transition-all duration-300">
+                                <iconify-icon icon="solar:buildings-2-linear" width="16"></iconify-icon>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium text-neutral-400">About HappyFox</p>
+                                <p class="text-xs text-neutral-600">Who we are</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="milestone cursor-pointer" data-step="questions" onclick="navigateToStep('questions')">
+                        <div class="flex items-center gap-4">
+                            <div
+                                class="milestone-dot w-8 h-8 rounded-full bg-neutral-800 border border-neutral-700 flex items-center justify-center text-neutral-500 text-xs font-medium z-10 transition-all duration-300">
+                                <iconify-icon icon="solar:chat-round-dots-linear" width="16"></iconify-icon>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium text-neutral-400">Questions</p>
+                                <p class="text-xs text-neutral-600">Tell us about you</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="milestone-tailored" class="milestone cursor-pointer hidden" data-step="tailored"
+                        onclick="navigateToStep('tailored')">
+                        <div class="flex items-center gap-4">
+                            <div
+                                class="milestone-dot w-8 h-8 rounded-full bg-neutral-800 border border-neutral-700 flex items-center justify-center text-neutral-500 text-xs font-medium z-10 transition-all duration-300">
+                                <iconify-icon icon="solar:magic-stick-3-linear" width="16"></iconify-icon>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium text-neutral-400">Tailored Fix</p>
+                                <p class="text-xs text-neutral-600">Your custom setup</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="milestone cursor-pointer" data-step="demo" onclick="navigateToStep('demo')">
+                        <div class="flex items-center gap-4">
+                            <div
+                                class="milestone-dot w-8 h-8 rounded-full bg-neutral-800 border border-neutral-700 flex items-center justify-center text-neutral-500 text-xs font-medium z-10 transition-all duration-300">
+                                <iconify-icon icon="solar:play-circle-linear" width="16"></iconify-icon>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium text-neutral-400">Get Demo</p>
+                                <p class="text-xs text-neutral-600">See it in action</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Query History (Dynamic items added here) -->
+        <div id="query-history" class="px-6 py-4 border-t border-neutral-800 hidden">
+            <p class="text-xs text-neutral-500 uppercase tracking-wider mb-3">Your Queries</p>
+            <div id="query-list" class="space-y-2 max-h-40 overflow-y-auto">
+                <!-- Dynamic query items -->
+            </div>
+        </div>
+
+        <!-- Sidebar Input -->
+        <div class="p-4 border-t border-neutral-800">
+            <div class="bg-neutral-900/80 border border-neutral-700 rounded-xl p-1.5 flex items-center gap-2">
+                <input type="text" id="sidebar-input"
+                    class="flex-1 bg-transparent border-none text-white placeholder-neutral-500 outline-none text-xs px-3 py-2"
+                    placeholder="Ask anything...">
+                <button id="sidebar-submit-btn"
+                    class="bg-orange-500 hover:bg-orange-400 text-white p-2 rounded-lg transition-colors">
+                    <iconify-icon icon="solar:arrow-right-linear" width="14"></iconify-icon>
+                </button>
+            </div>
+        </div>
+
+        <!-- Sidebar Footer -->
+        <div class="px-6 py-4 border-t border-neutral-800">
+            <button id="restart-journey-btn" onclick="restartJourney()"
+                class="w-full py-2 px-4 rounded-lg bg-neutral-800/50 border border-neutral-700 text-neutral-400 text-xs font-medium hover:bg-neutral-700 hover:text-white transition-all flex items-center justify-center gap-2">
+                <iconify-icon icon="solar:restart-linear" width="14"></iconify-icon>
+                Start Over
+            </button>
+        </div>
+    </aside>
+
+    <!-- ============================================ -->
+    <!-- SMART NUDGE (Journey Mode Invitation) -->
+    <!-- ============================================ -->
+    <div id="journey-nudge"
+        class="fixed bottom-8 left-8 z-50 translate-y-[200%] opacity-0 transition-all duration-700 ease-out">
+        <div
+            class="bg-neutral-950/95 backdrop-blur-2xl border border-neutral-200/10 rounded-2xl p-5 w-80 shadow-md relative">
+            <!-- Close Button -->
+            <button onclick="dismissJourneyNudge()"
+                class="absolute top-3 right-3 text-neutral-500 hover:text-white transition-colors">
+                <iconify-icon icon="solar:close-circle-linear" width="18"></iconify-icon>
+            </button>
+
+            <!-- Content -->
+            <div class="flex items-start gap-4">
+                <div
+                    class="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center text-white flex-shrink-0 shadow-lg shadow-orange-500/20">
+                    <iconify-icon icon="solar:compass-bold" width="20"></iconify-icon>
+                </div>
+                <div>
+                    <h4 class="text-sm font-normal tracking-normal text-white font-sans mb-1">Want a guided tour?</h4>
+                    <p class="text-xs text-neutral-400 leading-relaxed">Let us show you what fits your needs perfectly.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="flex gap-3 mt-4">
+                <button onclick="activateJourneyMode()"
+                    class="flex-1 py-2.5 px-4 rounded-lg bg-gradient-to-b from-orange-500 to-orange-600 text-white text-xs font-medium hover:from-orange-400 hover:to-orange-500 transition-all shadow-lg shadow-orange-500/20 flex items-center justify-center gap-2">
+                    Start Journey
+                    <iconify-icon icon="solar:arrow-right-linear" width="14"></iconify-icon>
+                </button>
+                <button onclick="dismissJourneyNudge()"
+                    class="py-2.5 px-4 rounded-lg bg-neutral-800/50 border border-neutral-700 text-neutral-400 text-xs font-medium hover:bg-neutral-700 hover:text-white transition-all">
+                    Later
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- PERSONALIZATION FLOW (Original Logic Kept) -->
+    <!-- ============================================ -->
+    <!-- ============================================ -->
+    <!-- PERSONALIZATION POPUP (Rummy Style) -->
+    <!-- ============================================ -->
+    <div id="personalization-popup"
+        class="fixed bottom-0 left-0 w-full h-[540px] pointer-events-none z-50 flex justify-center items-end translate-y-[110%] transition-transform duration-700 cubic-bezier(0.32, 0.72, 0, 1)">
+
+        <!-- Cards Container (Relative for absolute cards) -->
+        <div
+            class="relative w-[300px] h-[350px] md:w-[600px] md:h-[500px] pointer-events-auto perspective-container flex flex-col justify-end items-center pb-20">
+
+            <!-- Close / Toggle Button -->
+            <button onclick="togglePopup()"
+                class="absolute -top-12 right-0 md:right-auto md:left-1/2 md:-translate-x-1/2 bg-neutral-900/80 backdrop-blur border border-white/10 text-white px-4 py-2 rounded-full text-xs font-medium hover:bg-orange-600 transition-colors shadow-lg z-50 flex items-center gap-2">
+                <span id="popup-chip-text" class="hidden md:inline">What industry do you belong to?</span> <iconify-icon
+                    icon="solar:round-arrow-down-linear" class="text-base"></iconify-icon>
+            </button>
+
+            <!-- Loading State -->
+            <div id="popup-loading"
+                class="absolute inset-0 z-30 hidden flex-col items-center justify-center bg-black/50 backdrop-blur-sm rounded-xl transition-all">
+                <div class="w-10 h-10 border-2 border-white/10 border-t-orange-500 rounded-full animate-spin mb-3">
+                </div>
+                <p class="text-xs text-white uppercase tracking-widest font-medium">Tailoring Experience...</p>
+            </div>
+
+            <!-- Card Display Area -->
+            <div class="relative w-full flex-grow">
+                <!-- Slide 1: Industries (Rummy Fan) -->
+                <div id="industry-cards" class="absolute inset-0 w-full h-full">
+                    <!-- Cards injected by JS -->
+                </div>
+
+                <!-- Slide 2: Goals (Rummy Fan) -->
+                <div id="goal-cards" class="absolute inset-0 w-full h-full" style="opacity: 0; pointer-events: none;">
+                    <!-- Cards injected by JS -->
+                </div>
+            </div>
+
+            <!-- Navigation Arrows -->
+            <button id="prev-card-btn" class="nav-arrow left-arrow" aria-label="Previous">
+                <iconify-icon icon="solar:alt-arrow-left-bold" width="32"></iconify-icon>
+            </button>
+            <button id="next-card-btn" class="nav-arrow right-arrow" aria-label="Next">
+                <iconify-icon icon="solar:alt-arrow-right-bold" width="32"></iconify-icon>
+            </button>
+
+        </div>
+
+        <!-- Input Section (Outside cards container, at bottom) -->
+        <div class="absolute bottom-4 left-1/2 -translate-x-1/2 w-full max-w-md z-50 pointer-events-auto px-4">
+            <div class="popup-input-container">
+                <iconify-icon icon="solar:magnifer-linear" class="text-neutral-400" width="20"></iconify-icon>
+                <input type="text" class="popup-input" placeholder="Don't see your industry? Type it here...">
+                <button class="popup-go-btn">Go</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- MAIN SITE -->
+    <!-- ============================================ -->
+    <div id="main-site" class="block opacity-100">
+
+        <!-- HEADER -->
+        <header class="fixed top-0 w-full z-40 bg-neutral-950/80 backdrop-blur-md border-b border-white/5">
+            <div class="max-w-7xl mx-auto px-6 h-[72px] flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <img src="img/logo2.webp" alt="HappyFox Logo" class="w-16 h-16 rounded-lg">
+                    <span class="text-lg font-semibold tracking-tight text-white">HappyFox</span>
+                </div>
+
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#"
+                        class="text-xs font-medium text-neutral-400 hover:text-white transition-colors">Features</a>
+                    <a href="#"
+                        class="text-xs font-medium text-neutral-400 hover:text-white transition-colors">Solutions</a>
+                    <a href="#"
+                        class="text-xs font-medium text-neutral-400 hover:text-white transition-colors">Pricing</a>
+                    <a href="#" class="text-xs font-medium text-neutral-400 hover:text-white transition-colors">Docs</a>
+                </nav>
+
+                <!-- Mode Toggle -->
+                <div class="flex items-center gap-4">
+                    <div id="mode-toggle"
+                        class="hidden md:flex items-center bg-neutral-900/80 border border-neutral-700 rounded-full p-1 cursor-pointer">
+                        <button id="browse-mode-btn"
+                            class="mode-toggle-btn active px-4 py-1.5 rounded-full text-xs font-medium transition-all duration-300">
+                            Browse
+                        </button>
+                        <button id="journey-mode-btn"
+                            class="mode-toggle-btn px-4 py-1.5 rounded-full text-xs font-medium transition-all duration-300">
+                            Journey
+                        </button>
+                    </div>
+                    <a href="#"
+                        class="bg-white text-black px-4 py-2 rounded-lg text-xs font-semibold hover:bg-neutral-200 transition-all">
+                        Get Demo
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <!-- UPDATED HERO SECTION (SaaS UI Focus) -->
+        <section class="relative pt-32 pb-20 px-6 min-h-screen flex flex-col items-center text-center overflow-hidden">
+            <!-- Hero Background Image -->
+            <div class="absolute inset-0 z-0 overflow-hidden">
+                <img src="https://assets.www.happyfox.com/media/images/BG.original.webp" alt="Background"
+                    class="w-full h-full object-cover opacity-80 mix-blend-lighten">
+                <div
+                    class="absolute inset-0 bg-gradient-to-b from-neutral-950 via-transparent to-neutral-950 opacity-90">
+                </div>
+                <div
+                    class="absolute inset-0 bg-gradient-to-r from-neutral-950 via-transparent to-neutral-950 opacity-40">
+                </div>
+            </div>
+            <div class="max-w-4xl mx-auto z-20 mb-16">
+                <div
+                    class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-neutral-300 text-[10px] uppercase font-semibold tracking-widest mb-8 animate-fade-in-up">
+                    <span id="hero-industry-badge" class="text-orange-500">Platform</span>
+                    <span class="w-1 h-1 rounded-full bg-neutral-600"></span>
+                    <span>V 3.0 Release</span>
+                </div>
+
+                <div class="h-32 md:h-48 mb-2 flex flex-col items-center justify-center">
+                    <h1 class="text-4xl md:text-6xl font-medium tracking-tight text-white leading-[1.1] text-metallic">
+                        AI Powered Support Platform for
+                    </h1>
+
+                    <!-- Dynamic Text Container -->
+                    <div id="dynamic-text-container"
+                        class="h-16 md:h-20 w-full relative text-4xl md:text-6xl font-normal tracking-tight text-orange-500"
+                        style="perspective: 400px;">
+                        <!-- JS Will Inject Terms Here -->
+                    </div>
+                </div>
+
+                <p id="hero-subheadline"
+                    class="text-lg text-neutral-400 max-w-2xl mx-auto font-light leading-relaxed mb-10 animate-fade-in-up"
+                    style="animation-delay: 200ms;">
+                    Rated higher than Zendesk and Salesforce Service Cloud on G2, HappyFox delivers greater flexibility,
+                    exceptional customer support, and a lower total cost of ownership.
+                </p>
+
+                <div class="flex flex-col sm:flex-row justify-center gap-4 animate-fade-in-up"
+                    style="animation-delay: 300ms;">
+                    <button
+                        class="bg-gradient-to-b from-orange-500 to-orange-600 hover:to-orange-500 text-white px-8 py-3 rounded-xl font-medium text-sm transition-all shadow-lg shadow-orange-500/20 flex items-center justify-center gap-2 group">
+                        Start Free Trial
+                        <iconify-icon icon="solar:arrow-right-linear"
+                            class="group-hover:translate-x-1 transition-transform"></iconify-icon>
+                    </button>
+                    <button
+                        class="bg-white/5 border border-white/10 hover:bg-white/10 text-white px-8 py-3 rounded-xl font-medium text-sm transition-all flex items-center justify-center gap-2">
+
+                        Book a Demo
+                    </button>
+                </div>
+            </div>
+
+            <!-- HERO IMAGE (SaaS UI Construction) -->
+            <div class="relative w-full max-w-6xl mx-auto perspective-2000 z-10 animate-fade-in-up"
+                style="animation-delay: 500ms;">
+
+                <!-- Main Interface Container -->
+                <div
+                    class="relative bg-[#0F0F10] border border-white/10 rounded-xl overflow-hidden shadow-2xl shadow-black/50 transform rotate-x-12 hover:rotate-x-0 transition-transform duration-1000 ease-out origin-center group">
+
+                    <!-- Window Controls (Mac Style) -->
+                    <div class="h-10 bg-neutral-900 border-b border-white/5 flex items-center px-4 gap-2">
+                        <div class="w-3 h-3 rounded-full bg-[#FF5F57]"></div>
+                        <div class="w-3 h-3 rounded-full bg-[#FEBC2E]"></div>
+                        <div class="w-3 h-3 rounded-full bg-[#28C840]"></div>
+                        <div class="mx-auto text-[10px] text-neutral-600 font-medium tracking-wide">HappyFox Dashboard -
+                            Ticket Queues</div>
+                    </div>
+
+                    <!-- Dashboard Image Representation -->
+                    <div class="relative aspect-[16/9] w-full overflow-hidden">
+                        <!-- Background Image -->
+                        <img src="/img/hfcube.png" alt="Dashboard UI"
+                            class="w-full h-full object-cover opacity-80 mix-blend-luminosity hover:mix-blend-normal transition-all duration-700">
+
+                        <!-- Overlay Gradient -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-transparent">
+                        </div>
+
+                        <!-- Floating SaaS Elements (The UI feel) -->
+
+                        <!-- Element 1: Active Ticket -->
+                        <div
+                            class="absolute top-12 left-12 w-64 glass-panel rounded-lg p-4 shadow-xl border-l-2 border-l-orange-500 animate-float">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="w-8 h-8 rounded-full bg-gray-700 overflow-hidden">
+                                    <img src="https://i.pravatar.cc/100?img=33" alt="User">
+                                </div>
+                                <div>
+                                    <div class="text-xs text-white font-medium">Sarah Miller</div>
+                                    <div class="text-[10px] text-neutral-400">via Email • 2m ago</div>
+                                </div>
+                            </div>
+                            <div class="text-xs text-neutral-300 leading-relaxed">
+                                "Can you help me upgrade my plan to the Enterprise tier? I need more seats."
+                            </div>
+                            <div class="mt-3 flex gap-2">
+                                <div class="px-2 py-1 rounded bg-orange-500/20 text-orange-500 text-[10px]">Sales</div>
+                                <div class="px-2 py-1 rounded bg-blue-500/20 text-blue-500 text-[10px]">Urgent</div>
+                            </div>
+                        </div>
+
+                        <!-- Element 2: Analytics Widget -->
+                        <div
+                            class="absolute bottom-12 right-12 w-56 glass-panel rounded-lg p-4 shadow-xl animate-float-delayed">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-[10px] uppercase text-neutral-500 font-bold">Response Time</span>
+                                <span class="text-green-500 text-[10px] flex items-center gap-1"><iconify-icon
+                                        icon="solar:trending-up-linear"></iconify-icon> -12%</span>
+                            </div>
+                            <div class="text-2xl text-white font-semibold tracking-tight">1m 24s</div>
+                            <!-- Mini Graph Line -->
+                            <div class="h-1 w-full bg-neutral-800 mt-3 rounded-full overflow-hidden">
+                                <div class="h-full bg-orange-500 w-[70%]"></div>
+                            </div>
+                        </div>
+
+                        <!-- Element 3: Sidebar Nudge -->
+                        <div
+                            class="absolute top-1/2 left-0 -translate-y-1/2 w-16 h-48 bg-neutral-900/90 border-r border-white/5 flex flex-col items-center py-4 gap-6 backdrop-blur-sm">
+                            <iconify-icon icon="solar:inbox-line-bold" class="text-orange-500 text-xl"></iconify-icon>
+                            <iconify-icon icon="solar:users-group-rounded-linear"
+                                class="text-neutral-500 text-xl"></iconify-icon>
+                            <iconify-icon icon="solar:chart-2-linear" class="text-neutral-500 text-xl"></iconify-icon>
+                            <iconify-icon icon="solar:settings-linear"
+                                class="text-neutral-500 text-xl mt-auto"></iconify-icon>
+                        </div>
+
+                    </div>
+
+                    <!-- Glow behind the UI -->
+                    <div
+                        class="absolute -inset-1 bg-gradient-to-r from-orange-500/20 to-purple-500/20 blur-xl -z-10 group-hover:blur-2xl transition-all duration-700">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Fade -->
+            <div class="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-[#050505] to-transparent z-20"></div>
+        </section>
+
+        <!-- TRUSTED PARTNERS MARQUEE -->
+        <section class="py-12 bg-neutral-950 overflow-hidden">
+            <div class="text-center mb-8">
+                <p class="text-xs uppercase tracking-widest text-neutral-500 font-medium">Trusted by industry leaders
+                    worldwide</p>
+            </div>
+
+            <div class="relative">
+                <!-- Fade edges -->
+                <div class="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-neutral-950 to-transparent z-10">
+                </div>
+                <div class="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-neutral-950 to-transparent z-10">
+                </div>
+
+                <!-- Marquee Track -->
+                <div class="flex animate-marquee">
+                    <!-- First set of logos -->
+                    <div class="flex items-center gap-16 px-8 shrink-0">
+                        <div class="flex items-center gap-3 text-neutral-500 hover:text-white transition-colors">
+                            <iconify-icon icon="simple-icons:google" width="28"></iconify-icon>
+                            <span class="text-sm font-medium">Google</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-neutral-500 hover:text-white transition-colors">
+                            <iconify-icon icon="simple-icons:microsoft" width="28"></iconify-icon>
+                            <span class="text-sm font-medium">Microsoft</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-neutral-500 hover:text-white transition-colors">
+                            <iconify-icon icon="simple-icons:slack" width="28"></iconify-icon>
+                            <span class="text-sm font-medium">Slack</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-neutral-500 hover:text-white transition-colors">
+                            <iconify-icon icon="simple-icons:salesforce" width="28"></iconify-icon>
+                            <span class="text-sm font-medium">Salesforce</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-neutral-500 hover:text-white transition-colors">
+                            <iconify-icon icon="simple-icons:shopify" width="28"></iconify-icon>
+                            <span class="text-sm font-medium">Shopify</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-neutral-500 hover:text-white transition-colors">
+                            <iconify-icon icon="simple-icons:hubspot" width="28"></iconify-icon>
+                            <span class="text-sm font-medium">HubSpot</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-neutral-500 hover:text-white transition-colors">
+                            <iconify-icon icon="simple-icons:zendesk" width="28"></iconify-icon>
+                            <span class="text-sm font-medium">Zendesk</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-neutral-500 hover:text-white transition-colors">
+                            <iconify-icon icon="simple-icons:stripe" width="28"></iconify-icon>
+                            <span class="text-sm font-medium">Stripe</span>
+                        </div>
+                    </div>
+                    <!-- Duplicate for seamless loop -->
+                    <div class="flex items-center gap-16 px-8 shrink-0">
+                        <div class="flex items-center gap-3 text-neutral-500 hover:text-white transition-colors">
+                            <iconify-icon icon="simple-icons:google" width="28"></iconify-icon>
+                            <span class="text-sm font-medium">Google</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-neutral-500 hover:text-white transition-colors">
+                            <iconify-icon icon="simple-icons:microsoft" width="28"></iconify-icon>
+                            <span class="text-sm font-medium">Microsoft</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-neutral-500 hover:text-white transition-colors">
+                            <iconify-icon icon="simple-icons:slack" width="28"></iconify-icon>
+                            <span class="text-sm font-medium">Slack</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-neutral-500 hover:text-white transition-colors">
+                            <iconify-icon icon="simple-icons:salesforce" width="28"></iconify-icon>
+                            <span class="text-sm font-medium">Salesforce</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-neutral-500 hover:text-white transition-colors">
+                            <iconify-icon icon="simple-icons:shopify" width="28"></iconify-icon>
+                            <span class="text-sm font-medium">Shopify</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-neutral-500 hover:text-white transition-colors">
+                            <iconify-icon icon="simple-icons:hubspot" width="28"></iconify-icon>
+                            <span class="text-sm font-medium">HubSpot</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-neutral-500 hover:text-white transition-colors">
+                            <iconify-icon icon="simple-icons:zendesk" width="28"></iconify-icon>
+                            <span class="text-sm font-medium">Zendesk</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-neutral-500 hover:text-white transition-colors">
+                            <iconify-icon icon="simple-icons:stripe" width="28"></iconify-icon>
+                            <span class="text-sm font-medium">Stripe</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRODUCTS SUITE SECTION -->
+        <section id="products-section" class="py-24 px-6 bg-neutral-950">
+            <div class="max-w-7xl mx-auto">
+                <div class="mb-16 text-center">
+                    <h2 class="text-4xl font-medium text-white mb-4">Our <span class="text-orange-500">Product
+                            Suite</span></h2>
+                    <p class="text-neutral-400 text-sm max-w-lg mx-auto">A comprehensive ecosystem of tools designed to
+                        transform your customer and employee support experience.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <!-- Help Desk - Featured -->
+                    <div
+                        class="md:col-span-2 glass-card rounded-2xl p-8 flex flex-col justify-between group min-h-[280px]">
+                        <div class="flex justify-between items-start">
+                            <div
+                                class="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-orange-500 group-hover:bg-orange-500/10 group-hover:border-orange-500/30 transition-all">
+                                <iconify-icon icon="solar:inbox-line-bold" width="24"></iconify-icon>
+                            </div>
+                            <span
+                                class="text-[10px] uppercase tracking-widest text-orange-500 font-medium px-3 py-1 rounded-full bg-orange-500/10 border border-orange-500/20">Flagship</span>
+                        </div>
+                        <div class="mt-auto">
+                            <h3 class="text-2xl font-semibold text-white mb-3">Help Desk</h3>
+                            <p class="text-neutral-400 text-sm leading-relaxed max-w-md">Intuitive ticketing system &
+                                knowledge base. The foundation of exceptional customer support.</p>
+                        </div>
+                    </div>
+
+                    <!-- HappyFox AI -->
+                    <div class="glass-card rounded-2xl p-6 flex flex-col justify-between group min-h-[280px]">
+                        <div
+                            class="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-white group-hover:text-orange-500 group-hover:border-white/20 transition-all">
+                            <iconify-icon icon="solar:stars-minimalistic-bold" width="24"></iconify-icon>
+                        </div>
+                        <div class="mt-auto">
+                            <h3 class="text-lg font-semibold text-white mb-2">HappyFox AI</h3>
+                            <p class="text-neutral-500 text-sm leading-relaxed">Superior support experiences with
+                                generative AI</p>
+                        </div>
+                    </div>
+
+                    <!-- Chatbot -->
+                    <div class="glass-card rounded-2xl p-6 flex flex-col justify-between group min-h-[200px]">
+                        <div
+                            class="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-white group-hover:text-orange-500 group-hover:border-white/20 transition-all">
+                            <iconify-icon icon="solar:ghost-smile-bold" width="24"></iconify-icon>
+                        </div>
+                        <div class="mt-auto">
+                            <h3 class="text-lg font-semibold text-white mb-2">Chatbot</h3>
+                            <p class="text-neutral-500 text-sm leading-relaxed">Personalized & scalable self-service</p>
+                        </div>
+                    </div>
+
+                    <!-- Autopilot -->
+                    <div class="glass-card rounded-2xl p-6 flex flex-col justify-between group min-h-[200px]">
+                        <div
+                            class="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-white group-hover:text-orange-500 group-hover:border-white/20 transition-all">
+                            <iconify-icon icon="solar:rocket-2-bold" width="24"></iconify-icon>
+                        </div>
+                        <div class="mt-auto">
+                            <h3 class="text-lg font-semibold text-white mb-2">Autopilot</h3>
+                            <p class="text-neutral-500 text-sm leading-relaxed">AI agents for all your support tasks</p>
+                        </div>
+                    </div>
+
+                    <!-- Live Chat -->
+                    <div class="glass-card rounded-2xl p-6 flex flex-col justify-between group min-h-[200px]">
+                        <div
+                            class="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-white group-hover:text-orange-500 group-hover:border-white/20 transition-all">
+                            <iconify-icon icon="solar:chat-round-dots-bold" width="24"></iconify-icon>
+                        </div>
+                        <div class="mt-auto">
+                            <h3 class="text-lg font-semibold text-white mb-2">Live Chat</h3>
+                            <p class="text-neutral-500 text-sm leading-relaxed">Real-time customer conversations</p>
+                        </div>
+                    </div>
+
+                    <!-- Service Desk -->
+                    <div class="glass-card rounded-2xl p-6 flex flex-col justify-between group min-h-[200px]">
+                        <div
+                            class="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-white group-hover:text-orange-500 group-hover:border-white/20 transition-all">
+                            <iconify-icon icon="solar:monitor-smartphone-bold" width="24"></iconify-icon>
+                        </div>
+                        <div class="mt-auto">
+                            <h3 class="text-lg font-semibold text-white mb-2">Service Desk</h3>
+                            <p class="text-neutral-500 text-sm leading-relaxed">ITSM with speed and efficiency</p>
+                        </div>
+                    </div>
+
+                    <!-- Assist AI -->
+                    <div class="glass-card rounded-2xl p-6 flex flex-col justify-between group min-h-[200px]">
+                        <div
+                            class="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-white group-hover:text-orange-500 group-hover:border-white/20 transition-all">
+                            <iconify-icon icon="solar:magic-stick-3-bold" width="24"></iconify-icon>
+                        </div>
+                        <div class="mt-auto">
+                            <h3 class="text-lg font-semibold text-white mb-2">Assist AI</h3>
+                            <p class="text-neutral-500 text-sm leading-relaxed">Enhanced employee support with AI</p>
+                        </div>
+                    </div>
+
+                    <!-- Workflows -->
+                    <div class="glass-card rounded-2xl p-6 flex flex-col justify-between group min-h-[200px]">
+                        <div
+                            class="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-white group-hover:text-orange-500 group-hover:border-white/20 transition-all">
+                            <iconify-icon icon="solar:widget-5-bold" width="24"></iconify-icon>
+                        </div>
+                        <div class="mt-auto">
+                            <h3 class="text-lg font-semibold text-white mb-2">Workflows</h3>
+                            <p class="text-neutral-500 text-sm leading-relaxed">End to end process automation</p>
+                        </div>
+                    </div>
+
+                    <!-- Business Intelligence - Full Width -->
+                    <div
+                        class="md:col-span-3 glass-card rounded-2xl p-8 flex flex-col md:flex-row md:items-center md:justify-between group min-h-[160px]">
+                        <div class="flex items-center gap-6">
+                            <div
+                                class="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-white group-hover:text-orange-500 group-hover:border-white/20 transition-all">
+                                <iconify-icon icon="solar:chart-square-bold" width="24"></iconify-icon>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold text-white mb-1">Business Intelligence</h3>
+                                <p class="text-neutral-500 text-sm leading-relaxed">Advanced insights with custom
+                                    dashboards for data-driven decisions</p>
+                            </div>
+                        </div>
+                        <a href="#"
+                            class="mt-4 md:mt-0 inline-flex items-center gap-2 text-orange-500 text-sm font-medium group-hover:gap-3 transition-all">
+                            Explore Analytics <iconify-icon icon="solar:arrow-right-linear"></iconify-icon>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AWARDS & RECOGNITION SECTION -->
+        <section id="awards-section" class="py-24 px-6 bg-neutral-950">
+            <div class="max-w-7xl mx-auto">
+                <div class="mb-16 text-center">
+                    <h2 class="text-4xl font-medium text-white mb-4">Awards & <span
+                            class="text-orange-500">Recognition</span></h2>
+                    <p class="text-neutral-400 text-sm max-w-lg mx-auto">Trusted by industry leaders and recognized for
+                        excellence in customer support solutions.</p>
+                </div>
+
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                    <!-- Award 1 -->
+                    <div class="glass-card rounded-2xl p-6 text-center group">
+                        <div
+                            class="w-16 h-16 mx-auto mb-4 rounded-xl bg-gradient-to-br from-orange-500/20 to-orange-600/10 flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <iconify-icon icon="solar:cup-star-bold" class="text-orange-500 text-3xl"></iconify-icon>
+                        </div>
+                        <h4 class="text-white font-medium mb-1">G2 Leader</h4>
+                        <p class="text-neutral-500 text-xs">Help Desk Software 2024</p>
+                    </div>
+
+                    <!-- Award 2 -->
+                    <div class="glass-card rounded-2xl p-6 text-center group">
+                        <div
+                            class="w-16 h-16 mx-auto mb-4 rounded-xl bg-gradient-to-br from-orange-500/20 to-orange-600/10 flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <iconify-icon icon="solar:verified-check-bold"
+                                class="text-orange-400 text-3xl"></iconify-icon>
+                        </div>
+                        <h4 class="text-white font-medium mb-1">Capterra Top Rated</h4>
+                        <p class="text-neutral-500 text-xs">Customer Service 2024</p>
+                    </div>
+
+                    <!-- Award 3 -->
+                    <div class="glass-card rounded-2xl p-6 text-center group">
+                        <div
+                            class="w-16 h-16 mx-auto mb-4 rounded-xl bg-gradient-to-br from-orange-500/20 to-orange-600/10 flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <iconify-icon icon="solar:medal-ribbons-star-bold"
+                                class="text-orange-400 text-3xl"></iconify-icon>
+                        </div>
+                        <h4 class="text-white font-medium mb-1">Gartner Recognized</h4>
+                        <p class="text-neutral-500 text-xs">Digital Experience</p>
+                    </div>
+
+                    <!-- Award 4 -->
+                    <div class="glass-card rounded-2xl p-6 text-center group">
+                        <div
+                            class="w-16 h-16 mx-auto mb-4 rounded-xl bg-gradient-to-br from-orange-500/20 to-orange-600/10 flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <iconify-icon icon="solar:shield-star-bold" class="text-orange-400 text-3xl"></iconify-icon>
+                        </div>
+                        <h4 class="text-white font-medium mb-1">SOC 2 Type II</h4>
+                        <p class="text-neutral-500 text-xs">Security Certified</p>
+                    </div>
+                </div>
+
+                <!-- Trust Stats -->
+                <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                    <div>
+                        <div class="text-3xl font-semibold text-white mb-1">12,000+</div>
+                        <div class="text-xs text-neutral-500 uppercase tracking-wider">Happy Customers</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-semibold text-white mb-1">50M+</div>
+                        <div class="text-xs text-neutral-500 uppercase tracking-wider">Tickets Resolved</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-semibold text-white mb-1">99.9%</div>
+                        <div class="text-xs text-neutral-500 uppercase tracking-wider">Uptime SLA</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-semibold text-white mb-1">4.8/5</div>
+                        <div class="text-xs text-neutral-500 uppercase tracking-wider">Customer Rating</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- JOURNEY MODE CTA SECTION -->
+        <section id="journey-cta-section" class="py-20 px-6 bg-neutral-900/30 border-y border-white/5">
+            <div class="max-w-4xl mx-auto text-center" data-aos="fade-up">
+                <div
+                    class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-500 text-xs font-medium mb-6">
+                    <iconify-icon icon="solar:compass-bold" width="14"></iconify-icon>
+                    Personalized Experience
+                </div>
+                <h2 class="text-3xl md:text-4xl font-medium text-white mb-6">Not sure where to start?</h2>
+                <p class="text-neutral-400 text-lg mb-10 max-w-2xl mx-auto">Let us guide you to the perfect solution
+                    with our interactive Journey Mode.</p>
+
+                <button onclick="activateJourneyMode()"
+                    class="group relative inline-flex items-center gap-3 px-8 py-4 bg-white text-black rounded-xl font-semibold text-sm hover:bg-neutral-200 transition-all shadow-lg shadow-white/5 overflow-hidden">
+                    <span class="relative z-10">Explore Journey Mode</span>
+                    <iconify-icon icon="solar:arrow-right-linear"
+                        class="relative z-10 text-lg group-hover:translate-x-1 transition-transform"></iconify-icon>
+                    <div
+                        class="absolute inset-0 bg-gradient-to-r from-orange-500/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity">
+                    </div>
+                </button>
+            </div>
+        </section>
+
+        <!-- JOURNEY MODE: Q&A SECTION (Only visible in Journey Mode) -->
+        <section id="journey-questions-section" class="py-24 px-6 bg-neutral-950 hidden">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-3xl font-medium text-white mb-4">Now, let's find what's <span
+                        class="text-orange-500">perfect for you</span></h2>
+                <p class="text-neutral-400 text-sm mb-12">Tell us about your needs and we'll show you relevant
+                    solutions.</p>
+
+                <!-- Journey Input Bar -->
+                <div class="journey-input-container max-w-xl mx-auto">
+                    <div
+                        class="bg-neutral-900/80 backdrop-blur-xl border border-neutral-700 rounded-2xl p-2 flex items-center gap-3 shadow-lg shadow-black/20">
+                        <div class="flex-1 flex items-center gap-3 px-4">
+                            <iconify-icon icon="solar:magnifer-linear" class="text-neutral-400"
+                                width="20"></iconify-icon>
+                            <input type="text" id="journey-input"
+                                class="bg-transparent border-none text-white placeholder-neutral-500 outline-none w-full text-sm py-2"
+                                placeholder="What are you looking for? (e.g., 'Help desk for e-commerce')">
+                        </div>
+                        <button id="journey-submit-btn"
+                            class="bg-gradient-to-b from-orange-500 to-orange-600 text-white px-6 py-3 rounded-xl text-sm font-medium hover:from-orange-400 hover:to-orange-500 transition-all flex items-center gap-2">
+                            Explore
+                            <iconify-icon icon="solar:arrow-right-linear" width="16"></iconify-icon>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Cards will appear here based on query -->
+                <div id="journey-cards-display" class="mt-12 hidden">
+                    <!-- Dynamic cards rendered by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- JOURNEY MODE: END SECTION (Blends with Awards, orange glow from bottom) -->
+        <section id="journey-end-section" class="relative min-h-[70vh] hidden overflow-hidden bg-neutral-950">
+
+            <!-- Blur and Gradient transition from previous section -->
+            <div
+                class="absolute top-0 left-0 w-full h-64 bg-gradient-to-b from-neutral-950 to-transparent backdrop-blur-xl z-10 pointer-events-none">
+            </div>
+
+            <!-- Gradient overlay to blend from Awards section -->
+            <div
+                class="absolute inset-0 bg-gradient-to-b from-transparent via-neutral-950/50 to-black pointer-events-none">
+            </div>
+
+            <!-- Orange glow from bottom -->
+            <div
+                class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[900px] h-[450px] bg-orange-500/15 rounded-full blur-[180px] pointer-events-none">
+            </div>
+            <div
+                class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-orange-600/25 rounded-full blur-[120px] pointer-events-none">
+            </div>
+
+            <!-- Extra height for card popup visibility -->
+            <div class="h-[500px]"></div>
+        </section>
+
+        <!-- JOURNEY LOADING OVERLAY -->
+        <div id="journey-loading"
+            class="fixed inset-0 z-[100] hidden bg-neutral-950/95 backdrop-blur-xl flex flex-col items-center justify-center">
+            <div class="relative">
+                <div class="w-16 h-16 border-2 border-neutral-800 border-t-orange-500 rounded-full animate-spin"></div>
+                <iconify-icon icon="solar:magic-stick-3-bold"
+                    class="absolute inset-0 m-auto text-orange-500 text-2xl"></iconify-icon>
+            </div>
+            <p id="journey-loading-text" class="mt-6 text-white text-lg font-medium"></p>
+            <p class="mt-2 text-neutral-500 text-sm">Analyzing your requirements...</p>
+        </div>
+
+        <!-- FOOTER -->
+        <footer id="main-footer" class="border-t border-neutral-900 bg-neutral-950 pt-20 pb-12 px-6">
+            <div class="max-w-7xl mx-auto">
+                <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-10 mb-16">
+                    <div class="col-span-2 lg:col-span-2">
+                        <div class="flex items-center gap-2 mb-6">
+                            <div
+                                class="w-16 h-16 bg-transparent rounded-lg flex items-center justify-center text-white">
+                                <img src="img/logo2.webp" alt="HappyFox Logo" class="w-16 h-16 rounded-lg">
+                            </div>
+                            <span class="text-xl font-semibold tracking-tight text-white">HappyFox</span>
+                        </div>
+                        <p class="text-neutral-400 text-sm leading-relaxed max-w-sm">
+                            The all-in-one help desk ticketing system that allows you to support customers faster and
+                            better.
+                            Scalable, secure, and simple.
+                        </p>
+                    </div>
+
+                    <div>
+                        <h4 class="text-white font-medium mb-6">Platform</h4>
+                        <ul class="space-y-4 text-sm text-neutral-500">
+                            <li><a href="#" class="hover:text-orange-500 transition-colors">Help Desk</a></li>
+                            <li><a href="#" class="hover:text-orange-500 transition-colors">HappyFox AI</a></li>
+                            <li><a href="#" class="hover:text-orange-500 transition-colors">Assist AI</a></li>
+                            <li><a href="#" class="hover:text-orange-500 transition-colors">Workflows</a></li>
+                            <li><a href="#" class="hover:text-orange-500 transition-colors">BI & Analytics</a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 class="text-white font-medium mb-6">Solutions</h4>
+                        <ul class="space-y-4 text-sm text-neutral-500">
+                            <li><a href="#" class="hover:text-orange-500 transition-colors">IT Operations</a></li>
+                            <li><a href="#" class="hover:text-orange-500 transition-colors">Customer Support</a></li>
+                            <li><a href="#" class="hover:text-orange-500 transition-colors">HR & People Ops</a></li>
+                            <li><a href="#" class="hover:text-orange-500 transition-colors">Marketing</a></li>
+                            <li><a href="#" class="hover:text-orange-500 transition-colors">Sales</a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 class="text-white font-medium mb-6">Company</h4>
+                        <ul class="space-y-4 text-sm text-neutral-500">
+                            <li><a href="#" class="hover:text-orange-500 transition-colors">About Us</a></li>
+                            <li><a href="#" class="hover:text-orange-500 transition-colors">Careers</a></li>
+                            <li><a href="#" class="hover:text-orange-500 transition-colors">Blog</a></li>
+                            <li><a href="#" class="hover:text-orange-500 transition-colors">Contact</a></li>
+                            <li><a href="#" class="hover:text-orange-500 transition-colors">Legal</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div
+                    class="border-t border-neutral-900 pt-8 flex flex-col md:flex-row justify-between items-center gap-6">
+                    <p class="text-neutral-600 text-xs">© 2026 HappyFox Inc. All rights reserved.</p>
+                    <div class="flex gap-6">
+                        <a href="#" class="text-neutral-500 hover:text-white transition-colors"><iconify-icon
+                                icon="ri:twitter-x-fill" width="18"></iconify-icon></a>
+                        <a href="#" class="text-neutral-500 hover:text-white transition-colors"><iconify-icon
+                                icon="ri:linkedin-fill" width="18"></iconify-icon></a>
+                        <a href="#" class="text-neutral-500 hover:text-white transition-colors"><iconify-icon
+                                icon="ri:facebook-fill" width="18"></iconify-icon></a>
+                        <a href="#" class="text-neutral-500 hover:text-white transition-colors"><iconify-icon
+                                icon="ri:youtube-fill" width="18"></iconify-icon></a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- SMART NUDGE (Floating Notification) -->
+    <div id="smart-nudge"
+        class="fixed bottom-8 right-6 md:right-8 z-50 translate-x-[150%] transition-transform duration-500 ease-cubic">
+        <div
+            class="glass-panel bg-[#111] border border-orange-500/30 rounded-xl p-4 w-72 shadow-2xl shadow-orange-900/20 flex flex-col gap-3 relative overflow-hidden">
+            <!-- Glow -->
+            <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-orange-500 to-orange-300"></div>
+
+            <button onclick="closeNudge()" class="absolute top-2 right-2 text-neutral-500 hover:text-white">
+                <iconify-icon icon="solar:close-circle-linear" width="16"></iconify-icon>
+            </button>
+
+            <div class="flex items-start gap-3">
+                <div
+                    class="w-8 h-8 rounded-full bg-orange-500/10 text-orange-500 flex items-center justify-center flex-shrink-0">
+                    <iconify-icon icon="solar:bell-bing-bold" width="16"></iconify-icon>
+                </div>
+                <div>
+                    <h4 class="text-sm font-medium text-white leading-tight mb-1">We found a match!</h4>
+                    <p id="nudge-text" class="text-[11px] text-neutral-400 leading-relaxed">
+                        Based on your industry, we curated a specific plan for you.
+                    </p>
+                </div>
+            </div>
+
+            <a href="#"
+                class="mt-1 w-full bg-white text-black py-2 rounded text-[11px] font-bold uppercase tracking-wider text-center hover:bg-neutral-200 transition-colors">
+                View Recommendation
+            </a>
+        </div>
+    </div>
+
+    <!-- SCRIPT -->
+    <script src="js/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HappyFox for Education | Student & Staff Support</title>
+    <meta name="description"
+        content="Support for students, faculty, and IT across K-12 and higher education institutions.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Iconify -->
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+
+    <!-- AOS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                fontFamily: { sans: ['Inter', 'sans-serif'] },
+                extend: {
+                    colors: {
+                        neutral: { 950: '#050505', 900: '#0a0a0a', 850: '#121212', 800: '#171717' },
+                        orange: { 500: '#FF6600', 600: '#E65C00' },
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="stylesheet" href="../css/styles.css">
+    <style>
+        .edu-gradient {
+            background: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(255, 102, 0, 0.15), transparent),
+                radial-gradient(ellipse 60% 40% at 20% 80%, rgba(255, 102, 0, 0.08), transparent);
+        }
+
+        .hero-image-bg {
+            background-image: url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.15;
+            mix-blend-mode: luminosity;
+        }
+
+        .dept-card {
+            background: rgba(10, 10, 10, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .dept-card:hover {
+            border-color: rgba(255, 102, 0, 0.3);
+        }
+    </style>
+</head>
+
+<body class="antialiased selection:bg-orange-500/30 selection:text-orange-500 relative bg-neutral-950">
+
+    <!-- ============================================ -->
+    <!-- JOURNEY MODE SIDEBAR -->
+    <!-- ============================================ -->
+    <aside id="journey-sidebar"
+        class="fixed left-0 top-[72px] bottom-0 w-[280px] bg-neutral-950/95 backdrop-blur-xl border-r border-neutral-200/10 z-40 transform -translate-x-full transition-transform duration-500 ease-out shadow-md flex flex-col active">
+
+        <!-- Sidebar Header -->
+        <div class="p-6 border-b border-neutral-800">
+            <h3 class="text-lg font-normal tracking-normal text-white font-sans">Your Journey</h3>
+            <p class="text-xs text-neutral-500 mt-1">Tailored for Education</p>
+        </div>
+
+        <!-- Journey Timeline -->
+        <nav class="journey-timeline flex-1 p-6 overflow-y-auto">
+            <div class="relative">
+                <div
+                    class="absolute left-4 top-8 bottom-8 w-0.5 bg-gradient-to-b from-orange-500 via-neutral-700 to-neutral-800">
+                </div>
+                <div class="space-y-6">
+                    <div class="milestone completed cursor-pointer">
+                        <div class="flex items-center gap-4">
+                            <div
+                                class="milestone-dot w-8 h-8 rounded-full bg-green-600 border-green-600 text-white flex items-center justify-center text-xs font-medium z-10">
+                                <iconify-icon icon="solar:check-circle-bold" width="16"></iconify-icon>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium text-white">Selection</p>
+                                <p class="text-xs text-neutral-600">Industry: Education</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="milestone active cursor-pointer">
+                        <div class="flex items-center gap-4">
+                            <div
+                                class="milestone-dot w-8 h-8 rounded-full bg-transparent border border-orange-500 text-orange-500 flex items-center justify-center text-xs font-medium shadow-none z-10">
+                                <iconify-icon icon="solar:star-linear" width="16"></iconify-icon>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium text-white">Tailored Solution</p>
+                                <p class="text-xs text-neutral-500">Your custom setup</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="milestone cursor-pointer">
+                        <div class="flex items-center gap-4">
+                            <div
+                                class="milestone-dot w-8 h-8 rounded-full bg-neutral-800 border border-neutral-700 flex items-center justify-center text-neutral-500 text-xs font-medium z-10">
+                                <iconify-icon icon="solar:flag-linear" width="16"></iconify-icon>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium text-neutral-400">Next Steps</p>
+                                <p class="text-xs text-neutral-600">Refine & Deploy</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Sidebar Footer -->
+        <div class="p-6 border-t border-neutral-800">
+            <button onclick="window.location.href='../index.html'"
+                class="w-full py-2 px-4 rounded-lg bg-neutral-800/50 border border-neutral-700 text-neutral-400 text-xs font-medium hover:bg-neutral-700 hover:text-white transition-all flex items-center justify-center gap-2">
+                <iconify-icon icon="solar:restart-linear" width="14"></iconify-icon>
+                Start Over
+            </button>
+        </div>
+    </aside>
+
+    <div id="main-site" class="journey-active">
+
+        <div id="main-site">
+
+            <!-- BACKGROUND -->
+            <div class="fixed inset-0 z-[-1] pointer-events-none edu-gradient">
+                <div class="absolute inset-0 hero-image-bg"></div>
+                <div
+                    class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[length:24px_24px]">
+                </div>
+            </div>
+
+            <!-- HEADER -->
+            <header class="fixed top-0 w-full z-40 bg-neutral-950/80 backdrop-blur-md border-b border-white/5">
+                <div class="max-w-7xl mx-auto px-6 h-[72px] flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <a href="../index.html" class="flex items-center gap-2">
+                            <img src="../img/logo2.webp" alt="HappyFox Logo" class="w-10 h-10 rounded-lg">
+                            <span class="text-lg font-semibold tracking-tight text-white">HappyFox</span>
+                        </a>
+                        <span class="text-neutral-600 mx-2">|</span>
+                        <span class="text-xs font-medium text-orange-500">Education</span>
+                    </div>
+
+                    <nav class="hidden md:flex items-center gap-8">
+                        <a href="#k12"
+                            class="text-xs font-medium text-neutral-400 hover:text-white transition-colors">K-12</a>
+                        <a href="#higher-ed"
+                            class="text-xs font-medium text-neutral-400 hover:text-white transition-colors">Higher
+                            Ed</a>
+                        <a href="#features"
+                            class="text-xs font-medium text-neutral-400 hover:text-white transition-colors">Features</a>
+                    </nav>
+
+                    <div class="flex items-center gap-4">
+                        <div
+                            class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-500 text-xs font-medium">
+                            <iconify-icon icon="solar:verified-check-bold" width="14"></iconify-icon>
+                            FERPA Compliant
+                        </div>
+                        <a href="#"
+                            class="bg-gradient-to-b from-orange-500 to-orange-600 text-white px-5 py-2 rounded-lg text-xs font-semibold hover:from-orange-400 hover:to-orange-500 transition-all shadow-lg shadow-orange-500/20">
+                            Get Demo
+                        </a>
+                    </div>
+                </div>
+            </header>
+
+            <!-- HERO - Campus Visual -->
+            <section class="relative pt-40 pb-24 px-6 min-h-[60vh] flex items-center justify-center text-center">
+                <!-- Hero Image (Centered) -->
+                <div class="absolute inset-x-0 bottom-0 top-0 z-[-1]">
+                    <div
+                        class="w-full h-full bg-[url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=1200&q=80')] bg-cover bg-center opacity-20 mask-image-gradient-b">
+                    </div>
+                </div>
+
+                <div class="max-w-4xl mx-auto z-10">
+                    <div
+                        class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-500 text-[11px] uppercase font-semibold tracking-widest mb-6 animate-fade-in-up">
+                        <iconify-icon icon="solar:square-academic-cap-bold" width="14"></iconify-icon>
+                        Education & Campus
+                    </div>
+
+                    <h1 class="text-4xl md:text-6xl font-medium tracking-tight text-metallic leading-[1.1] mb-6 animate-fade-in-up"
+                        style="animation-delay: 100ms;">
+                        Support That<br>
+                        <span class="text-orange-500">Empowers Learning</span>
+                    </h1>
+                    <p class="text-lg md:text-xl text-neutral-400 max-w-2xl mx-auto font-light leading-relaxed mb-10 animate-fade-in-up"
+                        style="animation-delay: 200ms;">
+                        A unified help desk for students, faculty, and staff—from IT issues to admissions questions,
+                        financial
+                        aid to facilities.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in-up"
+                        style="animation-delay: 300ms;">
+                        <button
+                            class="bg-white text-black px-8 py-3.5 rounded-xl font-semibold text-sm hover:bg-neutral-200 transition-all flex items-center justify-center gap-2 shadow-xl shadow-white/10">
+                            Start Free Trial
+                            <iconify-icon icon="solar:arrow-right-linear"></iconify-icon>
+                        </button>
+                        <button
+                            class="bg-white/5 border border-white/10 hover:bg-white/10 text-white px-8 py-3.5 rounded-xl font-medium text-sm transition-all flex items-center justify-center gap-2">
+                            <iconify-icon icon="solar:document-text-bold" width="18"></iconify-icon>
+                            Education Pricing
+                        </button>
+                    </div>
+
+                    <!-- Stats Row removed from here, can be added below if needed -->
+                </div>
+            </section>
+
+            <!-- K-12 Section -->
+            <section class="py-24 px-6 bg-neutral-900/30 border-y border-white/5" id="k12">
+                <div class="max-w-7xl mx-auto">
+                    <div class="grid lg:grid-cols-2 gap-16 items-center">
+                        <div data-aos="fade-right">
+                            <div
+                                class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/10 text-orange-500 text-xs font-medium mb-4">
+                                <iconify-icon icon="solar:backpack-bold" width="14"></iconify-icon>
+                                K-12 Districts
+                            </div>
+                            <h2 class="text-3xl md:text-4xl font-medium text-metallic mb-6">From Kindergarten to<br>High
+                                School
+                                Graduation</h2>
+
+                            <p class="text-neutral-400 text-lg leading-relaxed mb-8">
+                                Support parents, teachers, and administrators with a system designed for the unique
+                                needs of
+                                school districts.
+                            </p>
+                            <ul class="space-y-4">
+                                <li class="flex items-start gap-4 text-neutral-300">
+                                    <div
+                                        class="w-10 h-10 rounded-xl bg-orange-500/10 flex items-center justify-center mt-1">
+                                        <iconify-icon icon="solar:users-group-rounded-bold"
+                                            class="text-orange-500"></iconify-icon>
+                                    </div>
+                                    <div>
+                                        <div class="font-medium text-white">Parent & Guardian Portal</div>
+                                        <div class="text-sm text-neutral-500">Self-service for attendance, grades, and
+                                            enrollment</div>
+                                    </div>
+                                </li>
+                                <li class="flex items-start gap-4 text-neutral-300">
+                                    <div
+                                        class="w-10 h-10 rounded-xl bg-orange-500/10 flex items-center justify-center mt-1">
+                                        <iconify-icon icon="solar:laptop-bold" class="text-orange-500"></iconify-icon>
+                                    </div>
+                                    <div>
+                                        <div class="font-medium text-white">1:1 Device Support</div>
+                                        <div class="text-sm text-neutral-500">Chromebook and iPad help desk for students
+                                        </div>
+                                    </div>
+                                </li>
+                                <li class="flex items-start gap-4 text-neutral-300">
+                                    <div
+                                        class="w-10 h-10 rounded-xl bg-orange-500/10 flex items-center justify-center mt-1">
+                                        <iconify-icon icon="solar:bus-bold" class="text-orange-500"></iconify-icon>
+                                    </div>
+                                    <div>
+                                        <div class="font-medium text-white">Transportation & Facilities</div>
+                                        <div class="text-sm text-neutral-500">Bus route changes, maintenance requests
+                                        </div>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="relative" data-aos="fade-left">
+                            <div class="bg-neutral-900/50 rounded-2xl p-8 border border-white/5">
+                                <div class="flex items-center gap-3 mb-6">
+                                    <div class="w-12 h-12 rounded-xl bg-orange-500/10 flex items-center justify-center">
+                                        <iconify-icon icon="solar:school-bold"
+                                            class="text-orange-500 text-2xl"></iconify-icon>
+                                    </div>
+                                    <div>
+                                        <div class="text-white font-semibold">Springfield School District</div>
+                                        <div class="text-neutral-500 text-xs">24 schools • 18,000 students</div>
+                                    </div>
+                                </div>
+                                <div class="space-y-3">
+                                    <div class="flex items-center justify-between p-3 rounded-xl bg-neutral-950">
+                                        <span class="text-neutral-300 text-sm">Parent Inquiries Today</span>
+                                        <span class="text-white font-bold">247</span>
+                                    </div>
+                                    <div class="flex items-center justify-between p-3 rounded-xl bg-neutral-950">
+                                        <span class="text-neutral-300 text-sm">IT Tickets (Device)</span>
+                                        <span class="text-orange-500 font-bold">89</span>
+                                    </div>
+                                    <div class="flex items-center justify-between p-3 rounded-xl bg-neutral-950">
+                                        <span class="text-neutral-300 text-sm">Avg Response</span>
+                                        <span class="text-orange-500 font-bold">8 min</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Higher Ed Section -->
+            <section class="py-24 px-6" id="higher-ed">
+                <div class="max-w-7xl mx-auto">
+                    <div class="text-center mb-16">
+                        <div
+                            class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/10 text-orange-500 text-xs font-medium mb-4">
+                            <iconify-icon icon="solar:square-academic-cap-bold" width="14"></iconify-icon>
+                            Higher Education
+                        </div>
+                        <h2 class="text-3xl md:text-4xl font-medium text-metallic mb-4">Every Department,<br>One <span
+                                class="text-orange-500">Help Desk</span></h2>
+
+                        <p class="text-neutral-400 max-w-xl mx-auto">Route student and staff requests to the right
+                            department
+                            automatically.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Dept 1 -->
+                        <div class="dept-card rounded-2xl p-8 transition-all h-full flex flex-col justify-between"
+                            data-aos="fade-up">
+                            <iconify-icon icon="solar:monitor-bold"
+                                class="text-orange-500 text-3xl mb-4"></iconify-icon>
+                            <h3 class="text-xl font-semibold text-white mb-3">IT Help Desk</h3>
+                            <p class="text-neutral-400 text-sm mb-4">Password resets, LMS access, WiFi issues, software
+                                requests—supporting 24/7 campus tech needs.</p>
+                            <div class="flex items-center gap-2 text-xs text-orange-500">
+                                <iconify-icon icon="solar:bolt-bold"></iconify-icon>
+                                <span>AI-powered password reset</span>
+                            </div>
+                        </div>
+
+                        <!-- Dept 2 -->
+                        <div class="dept-card rounded-2xl p-8 transition-all h-full flex flex-col justify-between"
+                            data-aos="fade-up" data-aos-delay="100">
+                            <iconify-icon icon="solar:wallet-money-bold"
+                                class="text-orange-500 text-3xl mb-4"></iconify-icon>
+                            <h3 class="text-xl font-semibold text-white mb-3">Financial Aid</h3>
+                            <p class="text-neutral-400 text-sm mb-4">FAFSA help, scholarship inquiries, payment
+                                plans—sensitive
+                                data handled with care.</p>
+                            <div class="flex items-center gap-2 text-xs text-orange-500">
+                                <iconify-icon icon="solar:shield-check-bold"></iconify-icon>
+                                <span>FERPA compliant</span>
+                            </div>
+                        </div>
+
+                        <!-- Dept 3 -->
+                        <div class="dept-card rounded-2xl p-8 transition-all h-full flex flex-col justify-between"
+                            data-aos="fade-up" data-aos-delay="200">
+                            <iconify-icon icon="solar:document-text-bold"
+                                class="text-orange-500 text-3xl mb-4"></iconify-icon>
+                            <h3 class="text-xl font-semibold text-white mb-3">Registrar</h3>
+                            <p class="text-neutral-400 text-sm mb-4">Transcript requests, enrollment verification,
+                                course
+                                registration issues.</p>
+                            <div class="flex items-center gap-2 text-xs text-orange-500">
+                                <iconify-icon icon="solar:document-add-bold"></iconify-icon>
+                                <span>Self-service forms</span>
+                            </div>
+                        </div>
+
+                        <!-- Dept 4 -->
+                        <div class="dept-card rounded-2xl p-8 transition-all h-full flex flex-col justify-between"
+                            data-aos="fade-up" data-aos-delay="300">
+                            <iconify-icon icon="solar:buildings-bold"
+                                class="text-orange-500 text-3xl mb-4"></iconify-icon>
+                            <h3 class="text-xl font-semibold text-white mb-3">Housing & Res Life</h3>
+                            <p class="text-neutral-400 text-sm mb-4">Room assignments, maintenance requests, roommate
+                                issues,
+                                move-in/move-out.</p>
+                            <div class="flex items-center gap-2 text-xs text-orange-500">
+                                <iconify-icon icon="solar:home-bold"></iconify-icon>
+                                <span>Work order integration</span>
+                            </div>
+                        </div>
+
+                        <!-- Dept 5 -->
+                        <div class="dept-card rounded-2xl p-8 transition-all h-full flex flex-col justify-between"
+                            data-aos="fade-up" data-aos-delay="400">
+                            <iconify-icon icon="solar:book-bold" class="text-orange-500 text-3xl mb-4"></iconify-icon>
+                            <h3 class="text-xl font-semibold text-white mb-3">Library Services</h3>
+                            <p class="text-neutral-400 text-sm mb-4">Research help, database access, interlibrary loans,
+                                study
+                                room booking.</p>
+                            <div class="flex items-center gap-2 text-xs text-orange-500">
+                                <iconify-icon icon="solar:calendar-bold"></iconify-icon>
+                                <span>Appointment scheduling</span>
+                            </div>
+                        </div>
+
+                        <!-- Dept 6 -->
+                        <div class="dept-card rounded-2xl p-8 transition-all h-full flex flex-col justify-between"
+                            data-aos="fade-up" data-aos-delay="500">
+                            <iconify-icon icon="solar:heart-bold" class="text-orange-500 text-3xl mb-4"></iconify-icon>
+                            <h3 class="text-xl font-semibold text-white mb-3">Student Services</h3>
+                            <p class="text-neutral-400 text-sm mb-4">Counseling appointments, accessibility
+                                accommodations,
+                                student affairs.</p>
+                            <div class="flex items-center gap-2 text-xs text-orange-500">
+                                <iconify-icon icon="solar:lock-bold"></iconify-icon>
+                                <span>Private & secure</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- LMS Integration -->
+            <section class="py-24 px-6 bg-gradient-to-b from-neutral-900/50 to-neutral-950" id="features">
+                <div class="max-w-7xl mx-auto text-center">
+                    <h2 class="text-3xl font-medium text-metallic mb-4">Integrates with Your <span
+                            class="text-orange-500">LMS</span>
+                    </h2>
+
+                    <p class="text-neutral-400 mb-12 max-w-xl mx-auto">Out-of-the-box connections to major learning
+                        management
+                        systems.</p>
+
+                    <div class="flex flex-wrap justify-center gap-12">
+                        <div class="flex flex-col items-center gap-3 text-neutral-400 hover:text-white transition-colors"
+                            data-aos="fade-up">
+                            <div class="w-20 h-20 rounded-2xl bg-neutral-800 flex items-center justify-center">
+                                <span class="font-bold text-xl text-orange-500">Canvas</span>
+                            </div>
+                        </div>
+                        <div class="flex flex-col items-center gap-3 text-neutral-400 hover:text-white transition-colors"
+                            data-aos="fade-up" data-aos-delay="50">
+                            <div class="w-20 h-20 rounded-2xl bg-neutral-800 flex items-center justify-center">
+                                <span class="font-bold text-sm text-blue-500">Blackboard</span>
+                            </div>
+                        </div>
+                        <div class="flex flex-col items-center gap-3 text-neutral-400 hover:text-white transition-colors"
+                            data-aos="fade-up" data-aos-delay="100">
+                            <div class="w-20 h-20 rounded-2xl bg-neutral-800 flex items-center justify-center">
+                                <span class="font-bold text-lg text-green-500">Moodle</span>
+                            </div>
+                        </div>
+                        <div class="flex flex-col items-center gap-3 text-neutral-400 hover:text-white transition-colors"
+                            data-aos="fade-up" data-aos-delay="150">
+                            <div class="w-20 h-20 rounded-2xl bg-neutral-800 flex items-center justify-center">
+                                <span class="font-bold text-lg text-red-500">D2L</span>
+                            </div>
+                        </div>
+                        <div class="flex flex-col items-center gap-3 text-neutral-400 hover:text-white transition-colors"
+                            data-aos="fade-up" data-aos-delay="200">
+                            <div class="w-20 h-20 rounded-2xl bg-neutral-800 flex items-center justify-center">
+                                <span class="font-bold text-lg text-blue-400">Ellucian</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CTA -->
+            <section class="py-32 px-6 relative overflow-hidden">
+                <div class="absolute inset-0 bg-gradient-to-t from-orange-500/10 via-transparent to-transparent"></div>
+                <div class="max-w-3xl mx-auto text-center relative" data-aos="fade-up">
+                    <div
+                        class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-500 text-xs font-medium mb-6">
+                        <iconify-icon icon="solar:star-bold" width="14"></iconify-icon>
+                        Special Education Pricing
+                    </div>
+                    <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">Educate.<br>Don't Frustrate.</h2>
+                    <p class="text-neutral-400 mb-10 text-lg max-w-xl mx-auto">Join 800+ educational institutions
+                        delivering
+                        better support experiences.</p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <button
+                            class="bg-white text-black px-10 py-4 rounded-xl font-bold text-sm hover:bg-neutral-200 transition-colors shadow-2xl shadow-white/10">
+                            Start Free Trial
+                        </button>
+                        <button
+                            class="bg-white/5 border border-white/10 hover:bg-white/10 text-white px-10 py-4 rounded-xl font-medium text-sm transition-all">
+                            Request EDU Pricing
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- JOURNEY MODE: END SECTION -->
+
+            <section id="journey-end-section" class="relative min-h-[70vh] overflow-hidden bg-neutral-950">
+
+                <div
+                    class="absolute top-0 left-0 w-full h-64 bg-gradient-to-b from-neutral-950 to-transparent backdrop-blur-xl z-10 pointer-events-none">
+                </div>
+
+                <div
+                    class="absolute inset-0 bg-gradient-to-b from-transparent via-neutral-950/50 to-black pointer-events-none">
+                </div>
+
+                <div
+                    class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[900px] h-[450px] bg-orange-500/15 rounded-full blur-[180px] pointer-events-none">
+                </div>
+
+                <div
+                    class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-orange-600/25 rounded-full blur-[120px] pointer-events-none">
+                </div>
+
+                <div class="h-[500px]"></div>
+
+            </section>
+
+
+
+            <!-- FOOTER -->
+
+            <footer id="main-footer" class="border-t border-neutral-900 bg-neutral-950 py-12 px-6">
+
+
+                <div class="max-w-7xl mx-auto">
+                    <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                        <div class="flex items-center gap-2">
+                            <img src="../img/logo2.webp" alt="HappyFox" class="w-8 h-8 rounded-lg">
+                            <span class="text-white font-medium">HappyFox</span>
+                        </div>
+                        <p class="text-neutral-600 text-xs">© 2026 HappyFox Inc. FERPA Compliant.</p>
+                    </div>
+                </div>
+            </footer>
+
+        </div>
+
+        <!-- GOAL CARDS POPUP -->
+        <div id="goal-popup"
+            class="fixed inset-0 w-full h-full pointer-events-none z-50 flex justify-center items-center translate-y-[110%] transition-transform duration-700">
+            <div
+                class="relative w-[320px] h-[400px] md:w-[700px] md:h-[600px] pointer-events-auto flex flex-col justify-center items-center">
+
+                <button onclick="toggleGoalPopup()"
+                    class="absolute -top-16 left-1/2 -translate-x-1/2 bg-neutral-900/80 backdrop-blur border border-white/10 text-white px-5 py-2.5 rounded-full text-xs font-medium hover:bg-edu-indigo transition-colors shadow-lg z-50 flex items-center gap-2">
+                    <span>What's your goal?</span>
+                    <iconify-icon icon="solar:round-arrow-down-linear" class="text-base"></iconify-icon>
+                </button>
+
+                <div id="goal-cards-container" class="relative w-full h-[400px]"></div>
+
+                <button id="goal-prev-btn"
+                    class="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/5 border border-white/10 text-white flex items-center justify-center hover:bg-white/10 z-40">
+                    <iconify-icon icon="solar:alt-arrow-left-bold" width="24"></iconify-icon>
+                </button>
+                <button id="goal-next-btn"
+                    class="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/5 border border-white/10 text-white flex items-center justify-center hover:bg-white/10 z-40">
+                    <iconify-icon icon="solar:alt-arrow-right-bold" width="24"></iconify-icon>
+                </button>
+
+                <!-- Input Section -->
+                <div class="mt-8 w-full max-w-md z-50 pointer-events-auto px-4">
+                    <div class="popup-input-container">
+                        <iconify-icon icon="solar:magnifer-linear" class="text-neutral-400" width="20"></iconify-icon>
+                        <input type="text" class="popup-input" placeholder="Type your specific goal here...">
+                        <button class="popup-go-btn">Go</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script src="../js/main.js"></script>
+        <script>
+            AOS.init({ duration: 800, once: true, easing: 'ease-out' });
+
+            // Goal Cards Data for Education
+            const eduGoals = [
+                { id: 'student-retention', title: 'Student Retention', subtitle: 'Proactive support', icon: 'solar:user-check-linear', color: 'indigo' },
+                { id: 'it-automation', title: 'IT Automation', subtitle: 'Self-service password resets', icon: 'solar:laptop-minimalistic-linear', color: 'blue' },
+                { id: 'admissions', title: 'Admissions', subtitle: 'Manage enrollment spikes', icon: 'solar:document-add-linear', color: 'sky' },
+                { id: 'faculty-support', title: 'Faculty Support', subtitle: 'LMS & classroom tech', icon: 'solar:blackboard-linear', color: 'emerald' },
+                { id: 'facilities', title: 'Campus Facilities', subtitle: 'Maintenance requests', icon: 'solar:buildings-linear', color: 'amber' }
+            ];
+
+            let currentGoalIndex = 1;
+            let popupVisible = false;
+            const goalPopup = document.getElementById('goal-popup');
+            const goalCardsContainer = document.getElementById('goal-cards-container');
+
+            function renderGoalCards() {
+                if (!goalCardsContainer) return;
+                goalCardsContainer.innerHTML = eduGoals.map((goal, i) => `
+                <div class="p-card" data-index="${i}" onclick="selectGoal('${goal.id}')">
+                    <div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/80 pointer-events-none"></div>
+                    <div class="relative z-10">
+                        <iconify-icon icon="${goal.icon}" class="text-edu-${goal.color} text-3xl mb-3"></iconify-icon>
+                        <h3 class="text-xl font-bold text-white mb-1">${goal.title}</h3>
+                        <p class="text-neutral-400 text-sm">${goal.subtitle}</p>
+                    </div>
+                </div>
+            `).join('');
+                updateGoalCardPositions();
+            }
+
+            function updateGoalCardPositions() {
+                const cards = goalCardsContainer?.querySelectorAll('.p-card');
+                if (!cards) return;
+                cards.forEach((card, i) => {
+                    card.classList.remove('is-active', 'is-left', 'is-right', 'is-far-left', 'is-far-right');
+                    const diff = i - currentGoalIndex;
+                    if (diff === 0) card.classList.add('is-active');
+                    else if (diff === -1) card.classList.add('is-left');
+                    else if (diff === 1) card.classList.add('is-right');
+                    else if (diff < -1) card.classList.add('is-far-left');
+                    else card.classList.add('is-far-right');
+                });
+            }
+
+            function toggleGoalPopup() {
+                popupVisible = !popupVisible;
+                if (popupVisible) {
+                    goalPopup?.classList.remove('translate-y-[110%]');
+                    goalPopup?.classList.add('translate-y-0');
+                } else {
+                    goalPopup?.classList.remove('translate-y-0');
+                    goalPopup?.classList.add('translate-y-[110%]');
+                }
+            }
+
+            function selectGoal(goalId) {
+                alert('Customizing Education demo for: ' + goalId);
+            }
+
+            document.getElementById('goal-prev-btn')?.addEventListener('click', () => {
+                if (currentGoalIndex > 0) { currentGoalIndex--; updateGoalCardPositions(); }
+            });
+            document.getElementById('goal-next-btn')?.addEventListener('click', () => {
+                if (currentGoalIndex < eduGoals.length - 1) { currentGoalIndex++; updateGoalCardPositions(); }
+            });
+
+            window.addEventListener('load', () => {
+
+                window.scrollTo(0, 0);
+
+                renderGoalCards();
+
+
+
+                // Trigger > 90%
+
+                window.addEventListener('scroll', () => {
+
+                    const scrollPercent = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+
+
+
+                    if (scrollPercent > 90 && window.scrollY > 100) {
+
+                        if (!popupVisible) {
+
+                            goalPopup?.classList.remove('translate-y-[110%]');
+
+                            goalPopup?.classList.add('translate-y-0');
+
+                            popupVisible = true;
+
+                        }
+
+                    } else if (scrollPercent < 90 && popupVisible) {
+
+                        goalPopup?.classList.remove('translate-y-0');
+
+                        goalPopup?.classList.add('translate-y-[110%]');
+
+                        popupVisible = false;
+
+                    }
+
+                }, { passive: true });
+
+            });
+
+
+        </script>
+</body>
+
+</html>

@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HappyFox for Retail | In-Store & Omnichannel Support</title>
+    <meta name="description" content="Unified support for brick-and-mortar stores, POS systems, and retail operations.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Iconify -->
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+
+    <!-- AOS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                fontFamily: { sans: ['Inter', 'sans-serif'] },
+                extend: {
+                    colors: {
+                        neutral: { 950: '#050505', 900: '#0a0a0a', 850: '#121212', 800: '#171717' },
+                        orange: { 500: '#FF6600', 600: '#E65C00' },
+                        orange: { 500: '#FF6600', 600: '#E65C00' },
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="stylesheet" href="../css/styles.css">
+    <style>
+        .retail-gradient {
+            background: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(255, 102, 0, 0.12), transparent),
+                radial-gradient(ellipse 60% 40% at 80% 80%, rgba(255, 102, 0, 0.08), transparent);
+        }
+
+        .hero-image-bg {
+            background-image: url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.15;
+            mix-blend-mode: luminosity;
+        }
+
+        .store-card {
+            background: linear-gradient(135deg, rgba(10, 10, 10, 0.9), rgba(20, 20, 20, 0.8));
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .store-card:hover {
+            border-color: rgba(255, 102, 0, 0.3);
+            transform: translateY(-4px);
+        }
+    </style>
+</head>
+
+<body class="antialiased selection:bg-orange-500/30 selection:text-orange-500 relative bg-neutral-950">
+
+    <!-- ============================================ -->
+    <!-- JOURNEY MODE SIDEBAR -->
+    <!-- ============================================ -->
+    <aside id="journey-sidebar"
+        class="fixed left-0 top-[72px] bottom-0 w-[280px] bg-neutral-950/95 backdrop-blur-xl border-r border-neutral-200/10 z-40 transform -translate-x-full transition-transform duration-500 ease-out shadow-md flex flex-col active">
+
+        <!-- Sidebar Header -->
+        <div class="p-6 border-b border-neutral-800">
+            <h3 class="text-lg font-normal tracking-normal text-white font-sans">Your Journey</h3>
+            <p class="text-xs text-neutral-500 mt-1">Tailored for Retail</p>
+        </div>
+
+        <!-- Journey Timeline -->
+        <nav class="journey-timeline flex-1 p-6 overflow-y-auto">
+            <div class="relative">
+                <div
+                    class="absolute left-4 top-8 bottom-8 w-0.5 bg-gradient-to-b from-orange-500 via-neutral-700 to-neutral-800">
+                </div>
+                <div class="space-y-6">
+                    <div class="milestone completed cursor-pointer">
+                        <div class="flex items-center gap-4">
+                            <div
+                                class="milestone-dot w-8 h-8 rounded-full bg-green-600 border-green-600 text-white flex items-center justify-center text-xs font-medium z-10">
+                                <iconify-icon icon="solar:check-circle-bold" width="16"></iconify-icon>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium text-white">Selection</p>
+                                <p class="text-xs text-neutral-600">Industry: Retail</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="milestone active cursor-pointer">
+                        <div class="flex items-center gap-4">
+                            <div
+                                class="milestone-dot w-8 h-8 rounded-full bg-transparent border border-orange-500 text-orange-500 flex items-center justify-center text-xs font-medium shadow-none z-10">
+                                <iconify-icon icon="solar:star-linear" width="16"></iconify-icon>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium text-white">Tailored Solution</p>
+                                <p class="text-xs text-neutral-500">Your custom setup</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="milestone cursor-pointer">
+                        <div class="flex items-center gap-4">
+                            <div
+                                class="milestone-dot w-8 h-8 rounded-full bg-neutral-800 border border-neutral-700 flex items-center justify-center text-neutral-500 text-xs font-medium z-10">
+                                <iconify-icon icon="solar:flag-linear" width="16"></iconify-icon>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium text-neutral-400">Next Steps</p>
+                                <p class="text-xs text-neutral-600">Refine & Deploy</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Sidebar Footer -->
+        <div class="p-6 border-t border-neutral-800">
+            <button onclick="window.location.href='../index.html'"
+                class="w-full py-2 px-4 rounded-lg bg-neutral-800/50 border border-neutral-700 text-neutral-400 text-xs font-medium hover:bg-neutral-700 hover:text-white transition-all flex items-center justify-center gap-2">
+                <iconify-icon icon="solar:restart-linear" width="14"></iconify-icon>
+                Start Over
+            </button>
+        </div>
+    </aside>
+
+    <div id="main-site" class="journey-active">
+
+        <div id="main-site">
+
+            <!-- BACKGROUND -->
+            <div class="fixed inset-0 z-[-1] pointer-events-none retail-gradient">
+                <div class="absolute inset-0 hero-image-bg"></div>
+                <div
+                    class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[length:24px_24px]">
+                </div>
+            </div>
+
+            <!-- HEADER -->
+            <header class="fixed top-0 w-full z-40 bg-neutral-950/80 backdrop-blur-md border-b border-white/5">
+                <div class="max-w-7xl mx-auto px-6 h-[72px] flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <a href="../index.html" class="flex items-center gap-2">
+                            <img src="../img/logo2.webp" alt="HappyFox Logo" class="w-10 h-10 rounded-lg">
+                            <span class="text-lg font-semibold tracking-tight text-white">HappyFox</span>
+                        </a>
+                        <span class="text-neutral-600 mx-2">|</span>
+                        <span class="text-xs font-medium text-orange-500">Brick & Mortar Retail</span>
+                    </div>
+
+                    <nav class="hidden md:flex items-center gap-8">
+                        <a href="#solutions"
+                            class="text-xs font-medium text-neutral-400 hover:text-white transition-colors">Solutions</a>
+                        <a href="#features"
+                            class="text-xs font-medium text-neutral-400 hover:text-white transition-colors">Features</a>
+                        <a href="#demo"
+                            class="text-xs font-medium text-neutral-400 hover:text-white transition-colors">Demo</a>
+                    </nav>
+
+                    <a href="#"
+                        class="bg-gradient-to-b from-orange-500 to-orange-600 text-white px-5 py-2 rounded-lg text-xs font-semibold hover:from-orange-400 hover:to-orange-500 transition-all shadow-lg shadow-orange-500/20">
+                        Get Demo
+                    </a>
+                </div>
+            </header>
+
+            <!-- HERO - Store Grid Visual -->
+            <section class="relative pt-40 pb-24 px-6 min-h-screen flex items-center">
+                <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
+
+                    <!-- Left: Content -->
+                    <div class="z-10">
+                        <div
+                            class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-500 text-[11px] uppercase font-semibold tracking-widest mb-6 animate-fade-in-up">
+                            <iconify-icon icon="solar:shop-2-bold" width="14"></iconify-icon>
+                            Brick & Mortar Retail
+                        </div>
+
+                        <h1 class="text-4xl md:text-6xl font-medium tracking-tight text-white leading-[1.1] mb-6 animate-fade-in-up"
+                            style="animation-delay: 100ms;">
+
+                            Support Every<br>
+
+                            <span class="text-orange-500">Store, Every Shift</span>
+
+                        </h1>
+
+
+
+                        <p class="text-lg text-neutral-400 max-w-lg font-light leading-relaxed mb-8 animate-fade-in-up"
+                            style="animation-delay: 200ms;">
+                            Unified help desk for store associates, POS issues, inventory questions, and customer
+                            escalations—across hundreds of locations.
+                        </p>
+
+                        <div class="flex flex-col sm:flex-row gap-4 animate-fade-in-up" style="animation-delay: 300ms;">
+                            <button
+                                class="bg-white text-black px-8 py-3.5 rounded-xl font-semibold text-sm hover:bg-neutral-200 transition-all flex items-center justify-center gap-2 shadow-xl shadow-white/10">
+                                Start Free Trial
+                                <iconify-icon icon="solar:arrow-right-linear"></iconify-icon>
+                            </button>
+                            <button
+                                class="bg-white/5 border border-white/10 hover:bg-white/10 text-white px-8 py-3.5 rounded-xl font-medium text-sm transition-all flex items-center justify-center gap-2">
+                                <iconify-icon icon="solar:users-group-rounded-bold" width="18"></iconify-icon>
+                                See Customer Stories
+                            </button>
+                        </div>
+
+                        <!-- Store Count -->
+                        <div class="flex items-center gap-8 mt-10 animate-fade-in-up" style="animation-delay: 400ms;">
+                            <div>
+                                <div class="text-3xl font-bold text-white">50,000+</div>
+                                <div class="text-xs text-neutral-500">Stores Supported</div>
+                            </div>
+                            <div class="w-px h-10 bg-neutral-800"></div>
+                            <div>
+                                <div class="text-3xl font-bold text-white">2.5M</div>
+                                <div class="text-xs text-neutral-500">Tickets/Month</div>
+                            </div>
+                            <div class="w-px h-10 bg-neutral-800"></div>
+                            <div>
+                                <div class="text-3xl font-bold text-white">4min</div>
+                                <div class="text-xs text-neutral-500">Avg Response</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Hero Visual -->
+                    <div class="relative hidden lg:block h-[500px]" data-aos="fade-left">
+                        <div
+                            class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200&q=80')] bg-cover bg-center rounded-2xl shadow-2xl border border-white/10 opacity-90">
+                            <div class="absolute inset-0 bg-gradient-to-t from-neutral-950/80 to-transparent"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SOLUTIONS GRID -->
+            <section class="py-24 px-6 bg-neutral-900/30 border-y border-white/5" id="solutions">
+                <div class="max-w-7xl mx-auto">
+                    <div class="text-center mb-16">
+                        <h2 class="text-3xl md:text-4xl font-medium text-metallic mb-4">Every Retail <span
+                                class="text-orange-500">Challenge</span> Solved</h2>
+
+                        <p class="text-neutral-400 max-w-xl mx-auto">From morning opening to closing shift, we've got
+                            your
+                            stores covered.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Solution 1 -->
+                        <div class="store-card rounded-2xl p-8 transition-all h-full flex flex-col justify-between"
+                            data-aos="fade-up">
+                            <iconify-icon icon="solar:cart-check-bold"
+                                class="text-orange-500 text-3xl mb-4"></iconify-icon>
+                            <h3 class="text-xl font-semibold text-white mb-3">POS & Checkout Support</h3>
+                            <p class="text-neutral-400 text-sm mb-4">Register crashes, payment terminal issues,
+                                void/refund
+                                assistance—get stores back to selling fast.</p>
+                            <ul class="space-y-2 text-sm text-neutral-300">
+                                <li class="flex items-center gap-2"><iconify-icon icon="solar:check-circle-bold"
+                                        class="text-orange-500"></iconify-icon> Remote POS diagnostics</li>
+                                <li class="flex items-center gap-2"><iconify-icon icon="solar:check-circle-bold"
+                                        class="text-orange-500"></iconify-icon> Manager override queue</li>
+                                <li class="flex items-center gap-2"><iconify-icon icon="solar:check-circle-bold"
+                                        class="text-orange-500"></iconify-icon> Payment troubleshooting</li>
+                            </ul>
+                        </div>
+
+                        <!-- Solution 2 -->
+                        <div class="store-card rounded-2xl p-8 transition-all h-full flex flex-col justify-between"
+                            data-aos="fade-up" data-aos-delay="100">
+                            <iconify-icon icon="solar:box-bold" class="text-orange-500 text-3xl mb-4"></iconify-icon>
+                            <h3 class="text-xl font-semibold text-white mb-3">Inventory & Stock Queries</h3>
+                            <p class="text-neutral-400 text-sm mb-4">Transfer requests, receiving discrepancies,
+                                shrinkage
+                                reports—all in one place.</p>
+                            <ul class="space-y-2 text-sm text-neutral-300">
+                                <li class="flex items-center gap-2"><iconify-icon icon="solar:check-circle-bold"
+                                        class="text-orange-500"></iconify-icon> Stock lookup shortcuts</li>
+                                <li class="flex items-center gap-2"><iconify-icon icon="solar:check-circle-bold"
+                                        class="text-orange-500"></iconify-icon> Transfer request forms</li>
+                                <li class="flex items-center gap-2"><iconify-icon icon="solar:check-circle-bold"
+                                        class="text-orange-500"></iconify-icon> Damage reporting</li>
+                            </ul>
+                        </div>
+
+                        <!-- Solution 3 -->
+                        <div class="store-card rounded-2xl p-8 transition-all h-full flex flex-col justify-between"
+                            data-aos="fade-up" data-aos-delay="200">
+                            <iconify-icon icon="solar:user-speak-rounded-bold"
+                                class="text-orange-500 text-3xl mb-4"></iconify-icon>
+                            <h3 class="text-xl font-semibold text-white mb-3">Customer Escalations</h3>
+                            <p class="text-neutral-400 text-sm mb-4">Handle in-store complaints, returns disputes, and
+                                VIP
+                                customer requests with proper escalation paths.</p>
+                            <ul class="space-y-2 text-sm text-neutral-300">
+                                <li class="flex items-center gap-2"><iconify-icon icon="solar:check-circle-bold"
+                                        class="text-orange-500"></iconify-icon> Loyalty program lookup</li>
+                                <li class="flex items-center gap-2"><iconify-icon icon="solar:check-circle-bold"
+                                        class="text-orange-500"></iconify-icon> Exception approvals</li>
+                                <li class="flex items-center gap-2"><iconify-icon icon="solar:check-circle-bold"
+                                        class="text-orange-500"></iconify-icon> District manager alerts</li>
+                            </ul>
+                        </div>
+
+                        <!-- Solution 4 -->
+                        <div class="store-card rounded-2xl p-8 transition-all h-full flex flex-col justify-between"
+                            data-aos="fade-up" data-aos-delay="300">
+                            <iconify-icon icon="solar:calendar-bold"
+                                class="text-orange-500 text-3xl mb-4"></iconify-icon>
+                            <h3 class="text-xl font-semibold text-white mb-3">HR & Scheduling</h3>
+                            <p class="text-neutral-400 text-sm mb-4">Shift swaps, time-off requests, payroll
+                                questions—keep
+                                associates happy and informed.</p>
+                            <ul class="space-y-2 text-sm text-neutral-300">
+                                <li class="flex items-center gap-2"><iconify-icon icon="solar:check-circle-bold"
+                                        class="text-orange-500"></iconify-icon> Kronos integration</li>
+                                <li class="flex items-center gap-2"><iconify-icon icon="solar:check-circle-bold"
+                                        class="text-orange-500"></iconify-icon> PTO approval workflow</li>
+                                <li class="flex items-center gap-2"><iconify-icon icon="solar:check-circle-bold"
+                                        class="text-orange-500"></iconify-icon> Benefits FAQ bot</li>
+                            </ul>
+                        </div>
+
+                        <!-- Solution 5 -->
+                        <div class="store-card rounded-2xl p-8 transition-all h-full flex flex-col justify-between"
+                            data-aos="fade-up" data-aos-delay="400">
+                            <iconify-icon icon="solar:monitor-bold"
+                                class="text-orange-500 text-3xl mb-4"></iconify-icon>
+                            <h3 class="text-xl font-semibold text-white mb-3">Store IT Support</h3>
+                            <p class="text-neutral-400 text-sm mb-4">WiFi issues, printer jams, handheld devices—keep
+                                technology
+                                running smoothly.</p>
+                            <ul class="space-y-2 text-sm text-neutral-300">
+                                <li class="flex items-center gap-2"><iconify-icon icon="solar:check-circle-bold"
+                                        class="text-orange-500"></iconify-icon> Remote desktop access</li>
+                                <li class="flex items-center gap-2"><iconify-icon icon="solar:check-circle-bold"
+                                        class="text-orange-500"></iconify-icon> Hardware replacement</li>
+                                <li class="flex items-center gap-2"><iconify-icon icon="solar:check-circle-bold"
+                                        class="text-orange-500"></iconify-icon> Network diagnostics</li>
+                            </ul>
+                        </div>
+
+                        <!-- Solution 6 -->
+                        <div class="store-card rounded-2xl p-8 transition-all h-full flex flex-col justify-between"
+                            data-aos="fade-up" data-aos-delay="500">
+                            <iconify-icon icon="solar:settings-bold"
+                                class="text-orange-500 text-3xl mb-4"></iconify-icon>
+                            <h3 class="text-xl font-semibold text-white mb-3">Facilities & Maintenance</h3>
+                            <p class="text-neutral-400 text-sm mb-4">HVAC failures, lighting issues, security system
+                                alerts—route to the right vendors.</p>
+                            <ul class="space-y-2 text-sm text-neutral-300">
+                                <li class="flex items-center gap-2"><iconify-icon icon="solar:check-circle-bold"
+                                        class="text-orange-500"></iconify-icon> Vendor dispatch</li>
+                                <li class="flex items-center gap-2"><iconify-icon icon="solar:check-circle-bold"
+                                        class="text-orange-500"></iconify-icon> Work order tracking</li>
+                                <li class="flex items-center gap-2"><iconify-icon icon="solar:check-circle-bold"
+                                        class="text-orange-500"></iconify-icon> Safety compliance</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MULTI-STORE FEATURE -->
+            <section class="py-24 px-6" id="features">
+                <div class="max-w-7xl mx-auto">
+                    <div class="grid lg:grid-cols-2 gap-16 items-center">
+                        <div data-aos="fade-right">
+                            <div
+                                class="inline-flex items-center gap-2 text-orange-500 text-sm font-medium uppercase tracking-wider mb-4">
+                                <iconify-icon icon="solar:buildings-bold"></iconify-icon>
+                                Multi-Location Management
+                            </div>
+                            <h2 class="text-3xl md:text-4xl font-medium text-metallic mb-6">One Dashboard,<br>Hundreds
+                                of Stores</h2>
+
+                            <p class="text-neutral-400 text-lg leading-relaxed mb-8">
+                                District managers get visibility across every location. Regional rollups, store
+                                comparisons,
+                                and
+                                real-time alerts keep operations running smoothly.
+                            </p>
+                            <ul class="space-y-4">
+                                <li class="flex items-center gap-4 text-neutral-300">
+                                    <div class="w-10 h-10 rounded-xl bg-orange-500/10 flex items-center justify-center">
+                                        <iconify-icon icon="solar:map-point-wave-bold"
+                                            class="text-orange-500"></iconify-icon>
+                                    </div>
+                                    <span>Store location grouping by region/district</span>
+                                </li>
+                                <li class="flex items-center gap-4 text-neutral-300">
+                                    <div class="w-10 h-10 rounded-xl bg-orange-500/10 flex items-center justify-center">
+                                        <iconify-icon icon="solar:chart-2-bold" class="text-orange-500"></iconify-icon>
+                                    </div>
+                                    <span>Cross-store analytics and trending issues</span>
+                                </li>
+                                <li class="flex items-center gap-4 text-neutral-300">
+                                    <div class="w-10 h-10 rounded-xl bg-orange-500/10 flex items-center justify-center">
+                                        <iconify-icon icon="solar:bell-bold" class="text-orange-500"></iconify-icon>
+                                    </div>
+                                    <span>Proactive alerts for critical outages</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="relative" data-aos="fade-left">
+                            <div class="bg-neutral-900/50 rounded-2xl p-6 border border-white/5">
+                                <div class="flex items-center justify-between mb-6">
+                                    <h3 class="text-white font-medium">Regional Overview: Northeast</h3>
+                                    <span class="text-xs text-neutral-500">47 stores</span>
+                                </div>
+                                <div class="space-y-4">
+                                    <div class="flex items-center justify-between p-3 rounded-xl bg-neutral-950">
+                                        <span class="text-neutral-300 text-sm">Open Tickets</span>
+                                        <span class="text-white font-bold">156</span>
+                                    </div>
+                                    <div class="flex items-center justify-between p-3 rounded-xl bg-neutral-950">
+                                        <span class="text-neutral-300 text-sm">Avg First Response</span>
+                                        <span class="text-orange-500 font-bold">3.2 min</span>
+                                    </div>
+                                    <div class="flex items-center justify-between p-3 rounded-xl bg-neutral-950">
+                                        <span class="text-neutral-300 text-sm">Critical Issues</span>
+                                        <span class="text-orange-500 font-bold">2</span>
+                                    </div>
+                                    <div class="flex items-center justify-between p-3 rounded-xl bg-neutral-950">
+                                        <span class="text-neutral-300 text-sm">CSAT This Week</span>
+                                        <span class="text-white font-bold">4.8/5</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CTA -->
+            <section class="py-32 px-6 relative overflow-hidden" id="demo">
+                <div class="absolute inset-0 bg-gradient-to-t from-orange-500/10 via-transparent to-transparent"></div>
+                <div class="max-w-3xl mx-auto text-center relative" data-aos="fade-up">
+                    <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">Your Stores.<br>Your Way.</h2>
+                    <p class="text-neutral-400 mb-10 text-lg max-w-xl mx-auto">Join retailers running 50,000+ stores on
+                        HappyFox.</p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <button
+                            class="bg-white text-black px-10 py-4 rounded-xl font-bold text-sm hover:bg-neutral-200 transition-colors shadow-2xl shadow-white/10">
+                            Start Free Trial
+                        </button>
+                        <button
+                            class="bg-white/5 border border-white/10 hover:bg-white/10 text-white px-10 py-4 rounded-xl font-medium text-sm transition-all">
+                            Talk to Sales
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- JOURNEY MODE: END SECTION -->
+            <section id="journey-end-section" class="relative min-h-[70vh] overflow-hidden bg-neutral-950">
+                <div
+                    class="absolute top-0 left-0 w-full h-64 bg-gradient-to-b from-neutral-950 to-transparent backdrop-blur-xl z-10 pointer-events-none">
+                </div>
+                <div
+                    class="absolute inset-0 bg-gradient-to-b from-transparent via-neutral-950/50 to-black pointer-events-none">
+                </div>
+                <div
+                    class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[900px] h-[450px] bg-orange-500/15 rounded-full blur-[180px] pointer-events-none">
+                </div>
+                <div
+                    class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-orange-600/25 rounded-full blur-[120px] pointer-events-none">
+                </div>
+                <div class="h-[500px]"></div>
+            </section>
+
+            <!-- FOOTER -->
+            <footer id="main-footer" class="border-t border-neutral-900 bg-neutral-950 py-12 px-6">
+                <div class="max-w-7xl mx-auto">
+                    <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                        <div class="flex items-center gap-2">
+                            <img src="../img/logo2.webp" alt="HappyFox" class="w-8 h-8 rounded-lg">
+                            <span class="text-white font-medium">HappyFox</span>
+                        </div>
+                        <p class="text-neutral-600 text-xs">© 2026 HappyFox Inc. All rights reserved.</p>
+                    </div>
+                </div>
+            </footer>
+
+        </div>
+
+        <!-- GOAL CARDS POPUP -->
+        <div id="goal-popup"
+            class="fixed inset-0 w-full h-full pointer-events-none z-50 flex justify-center items-center translate-y-[110%] transition-transform duration-700 cubic-bezier(0.32, 0.72, 0, 1)">
+            <div
+                class="relative w-[320px] h-[400px] md:w-[700px] md:h-[600px] pointer-events-auto flex flex-col justify-center items-center">
+
+                <button onclick="toggleGoalPopup()"
+                    class="absolute -top-16 left-1/2 -translate-x-1/2 bg-neutral-900/80 backdrop-blur border border-white/10 text-white px-5 py-2.5 rounded-full text-xs font-medium hover:bg-orange-600 transition-colors shadow-lg z-50 flex items-center gap-2">
+                    <span>What's your goal?</span>
+                    <iconify-icon icon="solar:round-arrow-down-linear" class="text-base"></iconify-icon>
+                </button>
+
+                <div id="goal-cards-container" class="relative w-full h-[400px]"></div>
+
+                <button id="goal-prev-btn"
+                    class="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/5 border border-white/10 text-white flex items-center justify-center hover:bg-white/10 transition-all z-40">
+                    <iconify-icon icon="solar:alt-arrow-left-bold" width="24"></iconify-icon>
+                </button>
+                <button id="goal-next-btn"
+                    class="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/5 border border-white/10 text-white flex items-center justify-center hover:bg-white/10 transition-all z-40">
+                    <iconify-icon icon="solar:alt-arrow-right-bold" width="24"></iconify-icon>
+                </button>
+
+                <!-- Input Section -->
+                <div class="mt-8 w-full max-w-md z-50 pointer-events-auto px-4">
+                    <div class="popup-input-container">
+                        <iconify-icon icon="solar:magnifer-linear" class="text-neutral-400" width="20"></iconify-icon>
+                        <input type="text" class="popup-input" placeholder="Type your specific goal here...">
+                        <button class="popup-go-btn">Go</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script src="../js/main.js"></script>
+        <script>
+            AOS.init({ duration: 800, once: true, easing: 'ease-out' });
+
+            // Goal Cards Data for Retail
+            const retailGoals = [
+                { id: 'pos-uptime', title: 'POS Uptime', subtitle: 'Reduce register downtime', icon: 'solar:cash-out-linear', color: 'pink' },
+                { id: 'inventory', title: 'Inventory Sync', subtitle: 'Fix stock discrepancies', icon: 'solar:box-linear', color: 'rose' },
+                { id: 'staff-training', title: 'Staff Training', subtitle: 'Onboard associates faster', icon: 'solar:users-group-rounded-linear', color: 'violet' },
+                { id: 'omnichannel', title: 'Omnichannel', subtitle: 'Link online & in-store', icon: 'solar:shop-2-linear', color: 'emerald' },
+                { id: 'facilities', title: 'Facilities', subtitle: 'Manage store maintenance', icon: 'solar:buildings-linear', color: 'orange' }
+            ];
+
+            let currentGoalIndex = 1;
+            let popupVisible = false;
+            const goalPopup = document.getElementById('goal-popup');
+            const goalCardsContainer = document.getElementById('goal-cards-container');
+
+            function renderGoalCards() {
+                if (!goalCardsContainer) return;
+                goalCardsContainer.innerHTML = retailGoals.map((goal, i) => `
+                <div class="p-card" data-index="${i}" onclick="selectGoal('${goal.id}')">
+                    <div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/80 pointer-events-none"></div>
+                    <div class="relative z-10">
+                        <iconify-icon icon="${goal.icon}" class="text-orange-500 text-3xl mb-3"></iconify-icon>
+                        <h3 class="text-xl font-bold text-white mb-1">${goal.title}</h3>
+                        <p class="text-neutral-400 text-sm">${goal.subtitle}</p>
+                    </div>
+                </div>
+            `).join('');
+                updateGoalCardPositions();
+            }
+
+            function updateGoalCardPositions() {
+                const cards = goalCardsContainer?.querySelectorAll('.p-card');
+                if (!cards) return;
+                cards.forEach((card, i) => {
+                    card.classList.remove('is-active', 'is-left', 'is-right', 'is-far-left', 'is-far-right');
+                    const diff = i - currentGoalIndex;
+                    if (diff === 0) card.classList.add('is-active');
+                    else if (diff === -1) card.classList.add('is-left');
+                    else if (diff === 1) card.classList.add('is-right');
+                    else if (diff < -1) card.classList.add('is-far-left');
+                    else card.classList.add('is-far-right');
+                });
+            }
+
+            function toggleGoalPopup() {
+                popupVisible = !popupVisible;
+                if (popupVisible) {
+                    goalPopup?.classList.remove('translate-y-[110%]');
+                    goalPopup?.classList.add('translate-y-0');
+                } else {
+                    goalPopup?.classList.remove('translate-y-0');
+                    goalPopup?.classList.add('translate-y-[110%]');
+                }
+            }
+
+            function selectGoal(goalId) {
+                alert('Customizing Retail demo for: ' + goalId);
+            }
+
+            document.getElementById('goal-prev-btn')?.addEventListener('click', () => {
+                if (currentGoalIndex > 0) { currentGoalIndex--; updateGoalCardPositions(); }
+            });
+            document.getElementById('goal-next-btn')?.addEventListener('click', () => {
+                if (currentGoalIndex < retailGoals.length - 1) { currentGoalIndex++; updateGoalCardPositions(); }
+            });
+
+            window.addEventListener('load', () => {
+                window.scrollTo(0, 0);
+                renderGoalCards();
+
+                // Trigger > 90%
+                window.addEventListener('scroll', () => {
+                    const scrollPercent = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+
+                    if (scrollPercent > 90 && window.scrollY > 100) {
+                        if (!popupVisible) {
+                            goalPopup?.classList.remove('translate-y-[110%]');
+                            goalPopup?.classList.add('translate-y-0');
+                            popupVisible = true;
+                        }
+                    } else if (scrollPercent < 90 && popupVisible) {
+                        goalPopup?.classList.remove('translate-y-0');
+                        goalPopup?.classList.add('translate-y-[110%]');
+                        popupVisible = false;
+                    }
+                }, { passive: true });
+            });
+        </script>
+</body>
+
+</html>

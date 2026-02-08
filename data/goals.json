@@ -1,0 +1,346 @@
+{
+    "ecommerce": {
+        "questions": [
+            {
+                "id": "goal",
+                "question": "What's your primary goal?",
+                "options": [
+                    {
+                        "id": "reduce-wismo",
+                        "title": "Reduce WISMO",
+                        "subtitle": "Handle order inquiries faster",
+                        "icon": "solar:box-linear",
+                        "color": "orange"
+                    },
+                    {
+                        "id": "automate-refunds",
+                        "title": "Automate Refunds",
+                        "subtitle": "Process returns with AI",
+                        "icon": "solar:refresh-circle-linear",
+                        "color": "purple"
+                    },
+                    {
+                        "id": "scale-support",
+                        "title": "Scale for Peak",
+                        "subtitle": "Handle holiday spikes",
+                        "icon": "solar:graph-up-new-linear",
+                        "color": "blue"
+                    },
+                    {
+                        "id": "improve-csat",
+                        "title": "Improve CSAT",
+                        "subtitle": "Boost customer satisfaction",
+                        "icon": "solar:star-linear",
+                        "color": "green"
+                    },
+                    {
+                        "id": "omnichannel",
+                        "title": "Omnichannel Support",
+                        "subtitle": "Unified across platforms",
+                        "icon": "solar:layers-linear",
+                        "color": "pink"
+                    }
+                ]
+            },
+            {
+                "id": "challenge",
+                "question": "What's your biggest challenge?",
+                "options": [
+                    {
+                        "id": "high-volume",
+                        "title": "High Ticket Volume",
+                        "subtitle": "Overwhelmed agents",
+                        "icon": "solar:inbox-full-linear",
+                        "color": "red"
+                    },
+                    {
+                        "id": "slow-response",
+                        "title": "Slow Response Time",
+                        "subtitle": "Losing customers",
+                        "icon": "solar:hourglass-linear",
+                        "color": "orange"
+                    },
+                    {
+                        "id": "manual-tasks",
+                        "title": "Manual Tasks",
+                        "subtitle": "Repetitive work",
+                        "icon": "solar:keyboard-linear",
+                        "color": "gray"
+                    }
+                ]
+            },
+            {
+                "id": "team-size",
+                "question": "How large is your support team?",
+                "options": [
+                    {
+                        "id": "1-10",
+                        "title": "1-10 Agents",
+                        "subtitle": "Growing team",
+                        "icon": "solar:users-group-rounded-linear",
+                        "color": "blue"
+                    },
+                    {
+                        "id": "11-50",
+                        "title": "11-50 Agents",
+                        "subtitle": "Scaling up",
+                        "icon": "solar:city-linear",
+                        "color": "indigo"
+                    },
+                    {
+                        "id": "50+",
+                        "title": "50+ Agents",
+                        "subtitle": "Enterprise",
+                        "icon": "solar:globe-linear",
+                        "color": "violet"
+                    }
+                ]
+            }
+        ]
+    },
+    "healthcare": {
+        "questions": [
+            {
+                "id": "goal",
+                "question": "What's your primary goal?",
+                "options": [
+                    {
+                        "id": "hipaa-compliance",
+                        "title": "HIPAA Compliance",
+                        "subtitle": "Stay audit-ready always",
+                        "icon": "solar:shield-check-linear",
+                        "color": "teal"
+                    },
+                    {
+                        "id": "patient-satisfaction",
+                        "title": "Improve CSAT",
+                        "subtitle": "Better patient experience",
+                        "icon": "solar:heart-pulse-linear",
+                        "color": "pink"
+                    },
+                    {
+                        "id": "reduce-wait",
+                        "title": "Reduce Wait Times",
+                        "subtitle": "Faster first response",
+                        "icon": "solar:clock-circle-linear",
+                        "color": "blue"
+                    },
+                    {
+                        "id": "ehr-integration",
+                        "title": "EHR Integration",
+                        "subtitle": "Connect Epic, Cerner, etc.",
+                        "icon": "solar:database-linear",
+                        "color": "purple"
+                    },
+                    {
+                        "id": "staff-efficiency",
+                        "title": "Staff Efficiency",
+                        "subtitle": "Reduce admin burden",
+                        "icon": "solar:users-group-rounded-linear",
+                        "color": "green"
+                    }
+                ]
+            },
+            {
+                "id": "challenge",
+                "question": "What's your biggest challenge?",
+                "options": [
+                    {
+                        "id": "data-security",
+                        "title": "Data Security",
+                        "subtitle": "Protecting PHI",
+                        "icon": "solar:lock-password-linear",
+                        "color": "red"
+                    },
+                    {
+                        "id": "admin-workload",
+                        "title": "Admin Workload",
+                        "subtitle": "Too much paperwork",
+                        "icon": "solar:documents-linear",
+                        "color": "gray"
+                    }
+                ]
+            }
+        ]
+    },
+    "logistics": {
+        "questions": [
+            {
+                "id": "goal",
+                "question": "What's your primary goal?",
+                "options": [
+                    {
+                        "id": "fleet-tracking",
+                        "title": "Fleet Visibility",
+                        "subtitle": "Real-time GPS tracking",
+                        "icon": "solar:map-arrow-right-linear",
+                        "color": "amber"
+                    },
+                    {
+                        "id": "carrier-mgmt",
+                        "title": "Carrier Management",
+                        "subtitle": "Self-service portal",
+                        "icon": "solar:user-id-linear",
+                        "color": "blue"
+                    },
+                    {
+                        "id": "exception-handling",
+                        "title": "Exception Handling",
+                        "subtitle": "Auto-escalate issues",
+                        "icon": "solar:siren-linear",
+                        "color": "red"
+                    },
+                    {
+                        "id": "warehouse-ops",
+                        "title": "Warehouse Ops",
+                        "subtitle": "Dock & inventory tickets",
+                        "icon": "solar:buildings-linear",
+                        "color": "green"
+                    },
+                    {
+                        "id": "analytics",
+                        "title": "Analytics",
+                        "subtitle": "Carrier scorecards",
+                        "icon": "solar:chart-2-linear",
+                        "color": "cyan"
+                    }
+                ]
+            }
+        ]
+    },
+    "retail": {
+        "questions": [
+            {
+                "id": "goal",
+                "question": "What's your primary goal?",
+                "options": [
+                    {
+                        "id": "pos-support",
+                        "title": "POS Support",
+                        "subtitle": "Fix registers fast",
+                        "icon": "solar:cart-check-linear",
+                        "color": "pink"
+                    },
+                    {
+                        "id": "inventory",
+                        "title": "Inventory Queries",
+                        "subtitle": "Stock transfers & counts",
+                        "icon": "solar:box-linear",
+                        "color": "rose"
+                    },
+                    {
+                        "id": "customer-esc",
+                        "title": "Customer Issues",
+                        "subtitle": "Resolve complaints",
+                        "icon": "solar:user-speak-rounded-linear",
+                        "color": "violet"
+                    },
+                    {
+                        "id": "multi-store",
+                        "title": "Multi-Store Mgmt",
+                        "subtitle": "Regional dashboards",
+                        "icon": "solar:buildings-linear",
+                        "color": "emerald"
+                    },
+                    {
+                        "id": "hr-sched",
+                        "title": "HR & Scheduling",
+                        "subtitle": "Shifts & time-off",
+                        "icon": "solar:calendar-linear",
+                        "color": "orange"
+                    }
+                ]
+            }
+        ]
+    },
+    "education": {
+        "questions": [
+            {
+                "id": "goal",
+                "question": "What's your primary goal?",
+                "options": [
+                    {
+                        "id": "student-support",
+                        "title": "Student Support",
+                        "subtitle": "IT & admin help",
+                        "icon": "solar:square-academic-cap-linear",
+                        "color": "indigo"
+                    },
+                    {
+                        "id": "lms-integration",
+                        "title": "LMS Integration",
+                        "subtitle": "Canvas, Blackboard",
+                        "icon": "solar:monitor-linear",
+                        "color": "blue"
+                    },
+                    {
+                        "id": "ferpa",
+                        "title": "FERPA Compliance",
+                        "subtitle": "Data privacy",
+                        "icon": "solar:shield-check-linear",
+                        "color": "emerald"
+                    },
+                    {
+                        "id": "k12",
+                        "title": "K-12 Districts",
+                        "subtitle": "Multi-school support",
+                        "icon": "solar:backpack-linear",
+                        "color": "amber"
+                    },
+                    {
+                        "id": "higher-ed",
+                        "title": "Higher Ed",
+                        "subtitle": "Department routing",
+                        "icon": "solar:buildings-linear",
+                        "color": "sky"
+                    }
+                ]
+            }
+        ]
+    },
+    "saas-tech": {
+        "questions": [
+            {
+                "id": "goal",
+                "question": "What's your primary goal?",
+                "options": [
+                    {
+                        "id": "dev-api",
+                        "title": "Developer API",
+                        "subtitle": "Build custom flows",
+                        "icon": "solar:code-square-linear",
+                        "color": "lime"
+                    },
+                    {
+                        "id": "churn-prevention",
+                        "title": "Churn Prevention",
+                        "subtitle": "Track health scores",
+                        "icon": "solar:graph-down-linear",
+                        "color": "red"
+                    },
+                    {
+                        "id": "incident-mgmt",
+                        "title": "Incident Mgmt",
+                        "subtitle": "Link to status page",
+                        "icon": "solar:siren-linear",
+                        "color": "orange"
+                    },
+                    {
+                        "id": "docs-ai",
+                        "title": "Docs AI",
+                        "subtitle": "Deflect with knowledge",
+                        "icon": "solar:book-linear",
+                        "color": "cyan"
+                    },
+                    {
+                        "id": "ticket-sync",
+                        "title": "Jira Sync",
+                        "subtitle": "Escalate to engineering",
+                        "icon": "solar:refresh-circle-linear",
+                        "color": "violet"
+                    }
+                ]
+            }
+        ]
+    }
+}
